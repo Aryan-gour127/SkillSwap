@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-cream: #FAF7F2;
+    --text-navy: #121826;
+    --coral-accent: #FF5733;
+    --border-dark: #121826;
+  }
+
+  body {
+    background-color: #FAF7F2;
+    color: #121826;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F4EFEA;
+    border-left: 1px solid #121826;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #121826;
+    border: 1px solid #FAF7F2;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #FF5733;
+  }
+}
+
+@layer components {
+  /* Editorial card & border styles matching reference */
+  .editorial-border {
+    border: 1.5px solid #121826;
+  }
+  
+  .editorial-border-b {
+    border-bottom: 1.5px solid #121826;
+  }
+
+  .editorial-border-r {
+    border-right: 1.5px solid #121826;
+  }
+
+  .editorial-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid #121826;
+    box-shadow: 4px 4px 0px 0px #121826;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .editorial-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px #121826;
+  }
+
+  .editorial-card-interactive {
+    background-color: #FFFFFF;
+    border: 1.5px solid #121826;
+    box-shadow: 3px 3px 0px 0px #121826;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+  }
+
+  .editorial-card-interactive:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0px 0px #121826;
+  }
+
+  .editorial-card-interactive:active {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0px 0px #121826;
+  }
+
+  .editorial-card-coral {
+    background-color: #FF5733;
+    color: #FFFFFF;
+    border: 1.5px solid #121826;
+    box-shadow: 4px 4px 0px 0px #121826;
+  }
+
+  .editorial-card-navy {
+    background-color: #121826;
+    color: #FAF7F2;
+    border: 1.5px solid #121826;
+    box-shadow: 4px 4px 0px 0px #FF5733;
+  }
+
+  .editorial-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid #121826;
+    background-color: #FAF7F2;
+    font-weight: 600;
+  }
+
+  .editorial-btn {
+    border: 1.5px solid #121826;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    box-shadow: 3px 3px 0px 0px #121826;
+    transition: all 0.15s ease-in-out;
+  }
+
+  .editorial-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0px 0px #121826;
+  }
+
+  .editorial-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px 0px #121826;
+  }
+}
+
+/* Print Styles for Printable Skill Passport */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  nav, footer, .no-print, button, .ai-assistant-btn {
+    display: none !important;
+  }
+  .passport-print-container {
+    box-shadow: none !important;
+    border: 2px solid #000000 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 20px !important;
+  }
+}
