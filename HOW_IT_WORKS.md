@@ -107,7 +107,7 @@ graph TD
 
 ## 4. The 6-Factor AI Semantic Matching Engine
 
-The core matching algorithm resides in [`src/services/matchingService.js`](file:///c:/Users/index/Desktop/SkillSwap/src/services/matchingService.js). Rather than performing rigid keyword matching, the engine calculates a composite compatibility score across 6 weighted dimensions.
+The core matching algorithm resides in [`src/services/matchingService.js`](./src/services/matchingService.js). Rather than performing rigid keyword matching, the engine calculates a composite compatibility score across 6 weighted dimensions.
 
 ```
 Total AI Match Score = S_compat (40%) + G_synergy (20%) + A_schedule (15%) + E_delta (10%) + L_proximity (10%) + R_trust (5%)
@@ -125,7 +125,7 @@ Total AI Match Score = S_compat (40%) + G_synergy (20%) + A_schedule (15%) + E_d
 | **6. Reputation & Verification ($R_{trust}$)** | **5%** | Scaled based on consensus review ratings ($4.8+$ stars) and verified GitHub project credentials. |
 
 ### Circular UI Match Indicator
-The score is rendered using the [`MatchScoreBadge.jsx`](file:///c:/Users/index/Desktop/SkillSwap/src/components/common/MatchScoreBadge.jsx) component with SVG stroke offsets and an expandable 6-bar breakdown drawer explaining the exact match rationale.
+The score is rendered using the [`MatchScoreBadge.jsx`](./src/components/common/MatchScoreBadge.jsx) component with SVG stroke offsets and an expandable 6-bar breakdown drawer explaining the exact match rationale.
 
 ---
 
@@ -277,11 +277,21 @@ SkillSwap/
 ├── tailwind.config.js           # Editorial theme tokens & shadows
 ├── postcss.config.js            # PostCSS configuration
 ├── HOW_IT_WORKS.md              # Detailed system architecture document
+├── CONTRIBUTING.md              # Developer setup & contribution guide
 ├── README.md                    # Project overview and quickstart
 ├── .env.example                 # Backend & database environment variables
 │
+├── docs/                        # Modular technical & design documentation
+│   ├── ARCHITECTURE.md
+│   ├── AI_MATCHING_ENGINE.md
+│   ├── ECONOMY_AND_PASSPORT.md
+│   ├── DESIGN_SYSTEM.md
+│   ├── PAGES_AND_DEMO_GUIDE.md
+│   ├── BACKEND_AND_API.md
+│   └── COLLEGE_SAAS_AND_ADMIN.md
+│
 ├── server/                      # Node.js & Express backend architecture
-│   ├── models/                  # Mongoose schemas (User, Exchange, Skill)
+│   ├── models/                  # Mongoose schemas (User, Exchange)
 │   └── server.js                # Express API entrypoint
 │
 └── src/
@@ -293,7 +303,7 @@ SkillSwap/
     │   └── AppContext.jsx       # State store, localStorage sync, exchange actions
     │
     ├── data/
-    │   └── seedData.js          # 20+ Users, 40+ Skills, Exchanges, Services, Circles
+    │   └── seedData.js          # 10 Users, 28 Skills, 4 Exchanges, 4 Services, 5 Circles
     │
     ├── services/
     │   └── matchingService.js   # 6-Factor AI semantic matching algorithm
@@ -352,4 +362,4 @@ npm run preview
 
 ---
 
-*SkillSwap is built with uncompromising attention to design fidelity, UX responsiveness, and reactive state management — ready for startup pitch competitions and campus-wide deployments.*
+*For modular deep-dives, see the [`docs/`](./docs/) directory and [`README.md`](./README.md).*
