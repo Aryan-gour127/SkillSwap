@@ -212,35 +212,31 @@ Sometimes, **what you know is enough.** 🌱
 
 # 🛠️ Tech Stack
 
-> Update this section according to the technologies used in your actual implementation.
-
 ### 🎨 Frontend
 
 ```text
-⚛️ React
-⚡ Vite
-🎨 CSS / Tailwind CSS
+⚛️ React 19 + React Router v7
+⚡ Vite 6
+🎨 Tailwind CSS 3 (Editorial Theme)
+🎞️ Framer Motion & Canvas Confetti
+📊 Recharts + Lucide React Icons
 ```
 
-### ⚙️ Backend
+### ⚙️ Backend & Schemas
 
 ```text
-🟢 Node.js
+🟢 Node.js (ES Modules)
 🚂 Express.js
+🍃 MongoDB / Mongoose Schemas (server/models/)
+🔐 Environment & CORS Config (.env.example)
 ```
 
-### 🗄️ Database
+### 🤖 AI & Matching
 
 ```text
-🍃 MongoDB
-```
-
-### 🤖 AI
-
-```text
-🧠 AI-powered skill discovery
-🔎 Smart matching
-💬 Intelligent recommendations
+🧠 6-Factor AI Semantic Matching Engine (src/services/matchingService.js)
+🔎 Semantic Skill Clustering Knowledge Graph (9 Domains)
+💬 Floating SkillSwap AI Advisor & Global Search (⌘K)
 ```
 
 ---
@@ -371,38 +367,36 @@ SkillSwap connects them.
 
 ---
 
-# 🗺️ Future Roadmap
+# 🗺️ Implementation Status & Roadmap
 
 ### 🌱 Phase 1 — Foundation
 
-* [x] User profiles
-* [x] Skill listings
-* [x] Skill discovery
-* [ ] Skill Credits
-* [ ] Basic exchanges
+* [x] User profiles & multi-step onboarding (`/onboarding`, `/profile/:username`)
+* [x] Skill listings & 12-category discovery marketplace (`/discover`)
+* [x] Skill Credits wallet & transaction ledger (`/credits`)
+* [x] Interactive skill exchanges & session rooms (`/exchanges`, `/exchange/:id`)
 
 ### 🚀 Phase 2 — Smart Matching
 
-* [ ] AI skill matching
-* [ ] Personalized recommendations
-* [ ] Skill compatibility scoring
-* [ ] Smart search
+* [x] 6-Factor AI semantic matching engine (`src/services/matchingService.js`)
+* [x] Personalized match breakdown & rationale (`/matches`)
+* [x] 9-domain semantic skill clustering graph
+* [x] Global search modal across users, skills, circles & services (`⌘K`)
 
-### 🌎 Phase 3 — Community
+### 🌎 Phase 3 — Community & Credentials
 
-* [ ] Reviews & ratings
-* [ ] Skill communities
-* [ ] Group learning
-* [ ] Mentorship
-* [ ] Achievements & badges
+* [x] Peer reviews, ratings & reputation scoring
+* [x] Campus Skill Circles & Study Jam RSVPs (`/community`, `/community/:id`)
+* [x] Direct messaging with simulated peer replies (`/messages`)
+* [x] Paid student services marketplace (`/services`, `/services/create`)
+* [x] Printable Digital Skill Passport (`/passport`)
 
-### 🤖 Phase 4 — AI Skill Economy
+### 🤖 Phase 4 — AI Skill Economy & College SaaS
 
-* [ ] AI learning assistant
-* [ ] Personalized learning paths
-* [ ] AI skill-gap analysis
-* [ ] Intelligent mentor recommendations
-* [ ] Skill demand analytics
+* [x] Floating SkillSwap AI Advisor (`AIAssistantModal`)
+* [x] B2B College SaaS supply-vs-demand gap analytics (`/college`)
+* [x] Platform Admin verification queue (`/admin`)
+* [ ] Live MongoDB + Express REST & Socket.IO persistence (schemas ready in `server/`)
 
 ---
 
@@ -411,26 +405,42 @@ SkillSwap connects them.
 ```text
 SkillSwap/
 │
-├── 📁 frontend/
-│   ├── 📁 components/
-│   ├── 📁 pages/
-│   ├── 📁 hooks/
-│   ├── 📁 context/
-│   └── 📁 assets/
+├── 📁 src/
+│   ├── 📁 components/        # common/, navigation/, cards/, exchange/, ai/
+│   ├── 📁 context/           # AppContext.jsx (reactive state + localStorage sync)
+│   ├── 📁 data/              # seedData.js (users, taxonomy, exchanges, services)
+│   ├── 📁 pages/             # Landing, Auth, Dashboard, Discover, Matches, etc.
+│   ├── 📁 services/          # matchingService.js (6-factor AI matching engine)
+│   ├── 📄 App.jsx            # React Router v7 routes & layout shell
+│   └── 📄 index.css          # Editorial theme styles & print rules
 │
-├── 📁 backend/
-│   ├── 📁 models/
-│   ├── 📁 routes/
-│   ├── 📁 controllers/
-│   ├── 📁 middleware/
-│   └── 📁 config/
+├── 📁 server/
+│   ├── 📁 models/            # User.js & Exchange.js Mongoose schemas
+│   └── 📄 server.js          # Express API entrypoint (/api/health)
 │
-├── 📁 ai/
-│   └── 📁 matching/
-│
+├── 📁 docs/                  # Deep-dive technical documentation
+├── 📄 HOW_IT_WORKS.md        # End-to-end architecture & product walkthrough
+├── 📄 CONTRIBUTING.md        # Developer setup & contribution guidelines
+├── 📄 .env.example           # Environment configuration template
 ├── 📄 package.json
 └── 📄 README.md
 ```
+
+---
+
+# 📚 Documentation Index
+
+| Document | Description |
+| :--- | :--- |
+| [HOW_IT_WORKS.md](./HOW_IT_WORKS.md) | Complete product & architectural walkthrough |
+| [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Client routing, `AppContext` state store & persistence |
+| [docs/AI_MATCHING_ENGINE.md](./docs/AI_MATCHING_ENGINE.md) | 6-factor scoring math & semantic skill graph |
+| [docs/ECONOMY_AND_PASSPORT.md](./docs/ECONOMY_AND_PASSPORT.md) | Skill Credits, exchange lifecycle & Digital Skill Passport |
+| [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) | Editorial palette, typography & reusable UI components |
+| [docs/PAGES_AND_DEMO_GUIDE.md](./docs/PAGES_AND_DEMO_GUIDE.md) | Full route map & seeded demo personas |
+| [docs/BACKEND_AND_API.md](./docs/BACKEND_AND_API.md) | Express server, Mongoose schemas & environment setup |
+| [docs/COLLEGE_SAAS_AND_ADMIN.md](./docs/COLLEGE_SAAS_AND_ADMIN.md) | B2B University analytics & platform admin moderation |
+| [CONTRIBUTING.md](./CONTRIBUTING.md) | Local development, conventions & PR workflow |
 
 ---
 
@@ -439,9 +449,9 @@ SkillSwap/
 ### 1️⃣ Clone the repository
 
 ```bash
-git clone https://github.com/Aryan-gour127/SkillSwap
+git clone https://github.com/Aryan-gour127/SkillSwap.git
 
-cd skillswap
+cd SkillSwap
 ```
 
 ### 2️⃣ Install dependencies
@@ -452,12 +462,14 @@ npm install
 
 ### 3️⃣ Configure environment variables
 
-Create a `.env` file and add the required configuration:
+Copy `.env.example` to `.env` and customize values if connecting the backend or external LLM APIs:
 
 ```env
 PORT=5000
-MONGO_URI=your_mongodb_connection
-AI_API_KEY=your_api_key
+NODE_ENV=development
+MONGODB_URI=mongodb://localhost:27017/skillswap
+JWT_SECRET=your_jwt_secret
+CLIENT_URL=http://localhost:3000
 ```
 
 > 🔐 Never commit your `.env` file to GitHub.
@@ -467,6 +479,8 @@ AI_API_KEY=your_api_key
 ```bash
 npm run dev
 ```
+
+Open **`http://localhost:3000/`** in your browser.
 
 ---
 
