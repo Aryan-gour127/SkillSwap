@@ -421,6 +421,7 @@ SkillSwap/
 ├── 📁 docs/                  # Deep-dive technical documentation
 ├── 📄 HOW_IT_WORKS.md        # End-to-end architecture & product walkthrough
 ├── 📄 CONTRIBUTING.md        # Developer setup & contribution guidelines
+├── 📄 CHANGELOG.md           # Release & documentation milestones
 ├── 📄 .env.example           # Environment configuration template
 ├── 📄 package.json
 └── 📄 README.md
@@ -435,12 +436,23 @@ SkillSwap/
 | [HOW_IT_WORKS.md](./HOW_IT_WORKS.md) | Complete product & architectural walkthrough |
 | [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Client routing, `AppContext` state store & persistence |
 | [docs/AI_MATCHING_ENGINE.md](./docs/AI_MATCHING_ENGINE.md) | 6-factor scoring math & semantic skill graph |
+| [docs/AI_ASSISTANT_AND_SEARCH.md](./docs/AI_ASSISTANT_AND_SEARCH.md) | Floating AI Advisor & `⌘K` Global Search modal |
 | [docs/ECONOMY_AND_PASSPORT.md](./docs/ECONOMY_AND_PASSPORT.md) | Skill Credits, exchange lifecycle & Digital Skill Passport |
+| [docs/COMMUNITY_CIRCLES.md](./docs/COMMUNITY_CIRCLES.md) | Campus Skill Circles, posts & Study Jam RSVPs |
+| [docs/MESSAGING_AND_NOTIFICATIONS.md](./docs/MESSAGING_AND_NOTIFICATIONS.md) | Split-pane direct messaging & notification drawer |
+| [docs/SERVICES_MARKETPLACE.md](./docs/SERVICES_MARKETPLACE.md) | Student paid gigs, escrow modal & service creation |
+| [docs/AUTH_AND_ONBOARDING.md](./docs/AUTH_AND_ONBOARDING.md) | Authentication flows, 6-step onboarding & settings |
+| [docs/DISCOVER_MARKETPLACE.md](./docs/DISCOVER_MARKETPLACE.md) | Discovery search, 12-category filtering & `UserCard` |
 | [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) | Editorial palette, typography & reusable UI components |
+| [docs/RESPONSIVE_LAYOUT.md](./docs/RESPONSIVE_LAYOUT.md) | Responsive breakpoints, `Navbar` & `MobileNav` |
 | [docs/PAGES_AND_DEMO_GUIDE.md](./docs/PAGES_AND_DEMO_GUIDE.md) | Full route map & seeded demo personas |
+| [docs/DATA_MODEL_AND_SEEDING.md](./docs/DATA_MODEL_AND_SEEDING.md) | Complete `seedData.js` collections & field specs |
 | [docs/BACKEND_AND_API.md](./docs/BACKEND_AND_API.md) | Express server, Mongoose schemas & environment setup |
 | [docs/COLLEGE_SAAS_AND_ADMIN.md](./docs/COLLEGE_SAAS_AND_ADMIN.md) | B2B University analytics & platform admin moderation |
+| [docs/DEPLOYMENT_AND_TROUBLESHOOTING.md](./docs/DEPLOYMENT_AND_TROUBLESHOOTING.md) | Production builds, SPA rewrites & troubleshooting |
+| [docs/GLOSSARY.md](./docs/GLOSSARY.md) | Product glossary & domain terminology |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | Local development, conventions & PR workflow |
+| [CHANGELOG.md](./CHANGELOG.md) | Release notes & documentation milestones |
 
 ---
 
