@@ -4,6 +4,20 @@ All notable changes and documentation milestones for **SkillSwap** are recorded 
 
 ---
 
+## [1.1.0] — Documentation Deep-Dives & Repository Health
+
+### Added — Reference Documentation (`docs/`)
+- **Component & Modal Specs**: `docs/COMPONENT_API.md`, `docs/CARDS_AND_MODALS.md`, `docs/STYLING_REFERENCE.md`
+- **Page Walkthroughs**: `docs/LANDING_AND_DASHBOARD.md`, `docs/PROFILE_AND_VERIFICATION.md`
+- **Engineering & Quality**: `docs/QA_CHECKLIST.md`, `docs/SECURITY_AND_PRIVACY.md`, `docs/ACCESSIBILITY_AND_PERFORMANCE.md`, `docs/API_BLUEPRINT.md`
+
+### Added — Repository Governance & GitHub Templates
+- `SECURITY.md` vulnerability disclosure policy
+- `.github/ISSUE_TEMPLATE/bug_report.md` and `.github/ISSUE_TEMPLATE/feature_request.md`
+- `.github/PULL_REQUEST_TEMPLATE.md`
+
+---
+
 ## [1.0.0] — Initial Platform & Documentation Suite
 
 ### Added — Core Application (`src/`, `server/`)
