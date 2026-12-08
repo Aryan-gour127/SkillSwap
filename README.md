@@ -418,9 +418,11 @@ SkillSwap/
 │   ├── 📁 models/            # User.js & Exchange.js Mongoose schemas
 │   └── 📄 server.js          # Express API entrypoint (/api/health)
 │
+├── 📁 .github/               # Issue & Pull Request templates
 ├── 📁 docs/                  # Deep-dive technical documentation
 ├── 📄 HOW_IT_WORKS.md        # End-to-end architecture & product walkthrough
 ├── 📄 CONTRIBUTING.md        # Developer setup & contribution guidelines
+├── 📄 SECURITY.md            # Vulnerability disclosure policy
 ├── 📄 CHANGELOG.md           # Release & documentation milestones
 ├── 📄 .env.example           # Environment configuration template
 ├── 📄 package.json
@@ -443,15 +445,25 @@ SkillSwap/
 | [docs/SERVICES_MARKETPLACE.md](./docs/SERVICES_MARKETPLACE.md) | Student paid gigs, escrow modal & service creation |
 | [docs/AUTH_AND_ONBOARDING.md](./docs/AUTH_AND_ONBOARDING.md) | Authentication flows, 6-step onboarding & settings |
 | [docs/DISCOVER_MARKETPLACE.md](./docs/DISCOVER_MARKETPLACE.md) | Discovery search, 12-category filtering & `UserCard` |
+| [docs/LANDING_AND_DASHBOARD.md](./docs/LANDING_AND_DASHBOARD.md) | Editorial Landing Page & Student Dashboard walkthrough |
+| [docs/PROFILE_AND_VERIFICATION.md](./docs/PROFILE_AND_VERIFICATION.md) | Student profiles & Digital Skill Passport verification |
 | [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) | Editorial palette, typography & reusable UI components |
+| [docs/STYLING_REFERENCE.md](./docs/STYLING_REFERENCE.md) | CSS custom properties, `.editorial-*` classes & print rules |
+| [docs/COMPONENT_API.md](./docs/COMPONENT_API.md) | Props & behavior for common UI primitives |
+| [docs/CARDS_AND_MODALS.md](./docs/CARDS_AND_MODALS.md) | Domain cards & exchange proposal/completion modals |
 | [docs/RESPONSIVE_LAYOUT.md](./docs/RESPONSIVE_LAYOUT.md) | Responsive breakpoints, `Navbar` & `MobileNav` |
 | [docs/PAGES_AND_DEMO_GUIDE.md](./docs/PAGES_AND_DEMO_GUIDE.md) | Full route map & seeded demo personas |
 | [docs/DATA_MODEL_AND_SEEDING.md](./docs/DATA_MODEL_AND_SEEDING.md) | Complete `seedData.js` collections & field specs |
 | [docs/BACKEND_AND_API.md](./docs/BACKEND_AND_API.md) | Express server, Mongoose schemas & environment setup |
+| [docs/API_BLUEPRINT.md](./docs/API_BLUEPRINT.md) | REST endpoint & Socket.IO migration blueprint |
 | [docs/COLLEGE_SAAS_AND_ADMIN.md](./docs/COLLEGE_SAAS_AND_ADMIN.md) | B2B University analytics & platform admin moderation |
+| [docs/ACCESSIBILITY_AND_PERFORMANCE.md](./docs/ACCESSIBILITY_AND_PERFORMANCE.md) | Keyboard navigation, contrast, memoization & splitting |
+| [docs/QA_CHECKLIST.md](./docs/QA_CHECKLIST.md) | End-to-end manual QA & verification checklist |
+| [docs/SECURITY_AND_PRIVACY.md](./docs/SECURITY_AND_PRIVACY.md) | Client storage model, secret hygiene & backend hardening |
 | [docs/DEPLOYMENT_AND_TROUBLESHOOTING.md](./docs/DEPLOYMENT_AND_TROUBLESHOOTING.md) | Production builds, SPA rewrites & troubleshooting |
 | [docs/GLOSSARY.md](./docs/GLOSSARY.md) | Product glossary & domain terminology |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | Local development, conventions & PR workflow |
+| [SECURITY.md](./SECURITY.md) | Vulnerability reporting & supported versions |
 | [CHANGELOG.md](./CHANGELOG.md) | Release notes & documentation milestones |
 
 ---
