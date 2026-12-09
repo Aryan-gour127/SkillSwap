@@ -4,6 +4,16 @@ All notable changes and documentation milestones for **SkillSwap** are recorded 
 
 ---
 
+## [1.2.0] — CI Workflow, Conduct & Session Room Docs
+
+### Added
+- `CODE_OF_CONDUCT.md` community and contributor behavior guidelines
+- `docs/ENVIRONMENT_AND_CONFIG.md` covering `index.html`, Google Fonts, `postcss.config.js`, `vite.config.js`, and `.env.example`
+- `docs/EXCHANGE_SESSION_ROOM.md` detailing `/exchanges` tabs and `/exchange/:id` WebRTC session rooms
+- `.github/workflows/ci.yml` automated Vite build check on `master` / `main`
+
+---
+
 ## [1.1.0] — Documentation Deep-Dives & Repository Health
 
 ### Added — Reference Documentation (`docs/`)
