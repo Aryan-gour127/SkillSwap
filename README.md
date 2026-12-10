@@ -425,6 +425,7 @@ SkillSwap/
 ├── 📄 CODE_OF_CONDUCT.md     # Community & contributor standards
 ├── 📄 SECURITY.md            # Vulnerability disclosure policy
 ├── 📄 CHANGELOG.md           # Release & documentation milestones
+├── 📄 LICENSE                # MIT License
 ├── 📄 .env.example           # Environment configuration template
 ├── 📄 package.json
 └── 📄 README.md
@@ -456,6 +457,7 @@ SkillSwap/
 | [docs/RESPONSIVE_LAYOUT.md](./docs/RESPONSIVE_LAYOUT.md) | Responsive breakpoints, `Navbar` & `MobileNav` |
 | [docs/PAGES_AND_DEMO_GUIDE.md](./docs/PAGES_AND_DEMO_GUIDE.md) | Full route map & seeded demo personas |
 | [docs/DATA_MODEL_AND_SEEDING.md](./docs/DATA_MODEL_AND_SEEDING.md) | Complete `seedData.js` collections & field specs |
+| [docs/SKILL_TAXONOMY_REFERENCE.md](./docs/SKILL_TAXONOMY_REFERENCE.md) | Catalog of all 28 seeded skills & demand metrics |
 | [docs/ENVIRONMENT_AND_CONFIG.md](./docs/ENVIRONMENT_AND_CONFIG.md) | HTML entry, Google Fonts, Vite & PostCSS setup |
 | [docs/BACKEND_AND_API.md](./docs/BACKEND_AND_API.md) | Express server, Mongoose schemas & environment setup |
 | [docs/API_BLUEPRINT.md](./docs/API_BLUEPRINT.md) | REST endpoint & Socket.IO migration blueprint |
@@ -469,6 +471,7 @@ SkillSwap/
 | [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | Community & contributor standards |
 | [SECURITY.md](./SECURITY.md) | Vulnerability reporting & supported versions |
 | [CHANGELOG.md](./CHANGELOG.md) | Release notes & documentation milestones |
+| [LICENSE](./LICENSE) | MIT License |
 
 ---
 
