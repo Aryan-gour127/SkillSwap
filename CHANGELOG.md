@@ -4,6 +4,14 @@ All notable changes and documentation milestones for **SkillSwap** are recorded 
 
 ---
 
+## [1.3.0] — License & Skill Taxonomy Reference
+
+### Added
+- `LICENSE` (MIT License) at repository root
+- `docs/SKILL_TAXONOMY_REFERENCE.md` cataloging all 28 seeded skills and 12 categories
+
+---
+
 ## [1.2.0] — CI Workflow, Conduct & Session Room Docs
 
 ### Added
