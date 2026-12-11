@@ -47,7 +47,7 @@ Detailed props and behavior reference for reusable primitives in [`src/component
 | `maxWidth` | `string` | `'max-w-xl'` | Tailwind max-width container class |
 | `showClose` | `boolean` | `true` | Toggles top-right `X` close button |
 
-Locks `document.body.style.overflow = 'hidden'` while mounted and open.
+Locks `document.body.style.overflow = 'hidden'` while mounted and open, applies `role="dialog"` / `aria-modal="true"` with `aria-labelledby` (or fallback `aria-label`), and exposes an accessible close button (`aria-label="Close modal"`).
 
 ---
 
@@ -55,7 +55,7 @@ Locks `document.body.style.overflow = 'hidden'` while mounted and open.
 
 - **`ProgressBar`**: `{ value = 50, max = 100, label = "", color = "bg-coral-500", showPercentage = true }` — clamps width to `[0%, 100%]`.
 - **`RatingStars`**: `{ rating = 5.0, count = null, size = "sm", interactive = false, onRate = null }` — `size` accepts `"sm"`, `"md"`, `"lg"`. When `interactive` is `true`, clicking a star invokes `onRate(star)`.
-- **`Toast`**: `{ toast, onClose }` — renders `{ id, message, type }` (`'success'`, `'error'`, `'info'`) at `fixed bottom-6 right-6 z-50`.
+- **`Toast`**: `{ toast, onClose }` — renders a persistent `role="region"` (`aria-live="polite"`) notification container at `fixed bottom-6 right-6 z-50` and displays `{ id, message, type }` (`'success'`, `'error'`, `'info'`) with a dismiss button wired to `dismissToast` in `AppContext`.
 
 ---
 

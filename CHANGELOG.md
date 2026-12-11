@@ -4,6 +4,22 @@ All notable changes and documentation milestones for **SkillSwap** are recorded 
 
 ---
 
+## [1.4.0] — Accessibility, Toast Lifecycle & Matching Unit Tests
+
+### Fixed
+- Wired `dismissToast` in `AppContext.jsx` to `Toast` `onClose` in `App.jsx` and cleared stale toast timeouts via `useRef`
+
+### Improved
+- Added `role="dialog"`, `aria-modal="true"`, `aria-labelledby`, and accessible close button labels in `Modal.jsx`
+- Added backdrop-click dismissal, `Cmd/Ctrl+K` toggle behavior, and dialog ARIA attributes in `GlobalSearchModal.jsx`
+- Rendered `Toast` inside a persistent `aria-live="polite"` region in `FeedbackComponents.jsx`
+
+### Added
+- Unit tests for `matchingService.js` in `tests/matchingService.test.js` (`npm test`) and CI test execution in `.github/workflows/ci.yml`
+- `.editorconfig` for consistent UTF-8, LF, and 2-space indentation across editors
+
+---
+
 ## [1.3.0] — License & Skill Taxonomy Reference
 
 ### Added
