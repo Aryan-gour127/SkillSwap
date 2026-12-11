@@ -10,9 +10,9 @@ export const GlobalSearchModal = () => {
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setGlobalSearchOpen(true);
+        setGlobalSearchOpen(prev => !prev);
       }
       if (e.key === 'Escape' && globalSearchOpen) {
         setGlobalSearchOpen(false);
@@ -64,8 +64,20 @@ export const GlobalSearchModal = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 p-4 bg-charcoal-950/75 backdrop-blur-sm">
-      <div className="relative w-full max-w-2xl bg-cream-50 border-2 border-charcoal-900 shadow-editorial-lg overflow-hidden animate-fade-in">
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 p-4 bg-charcoal-950/75 backdrop-blur-sm overscroll-contain"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          setGlobalSearchOpen(false);
+        }
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Global search"
+        className="relative w-full max-w-2xl bg-cream-50 border-2 border-charcoal-900 shadow-editorial-lg overflow-hidden animate-fade-in"
+      >
         {/* Header Search Input */}
         <div className="flex items-center px-4 py-3.5 border-b-2 border-charcoal-900 bg-white">
           <Search className="w-5 h-5 text-charcoal-600 mr-3 flex-shrink-0" />
@@ -79,6 +91,8 @@ export const GlobalSearchModal = () => {
           />
           {query && (
             <button
+              type="button"
+              aria-label="Clear search"
               onClick={() => setQuery('')}
               className="p-1 hover:bg-cream-200 border border-transparent hover:border-charcoal-900 mr-2"
             >
