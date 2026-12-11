@@ -4,6 +4,20 @@ All notable changes and documentation milestones for **SkillSwap** are recorded 
 
 ---
 
+## [1.5.0] — Deep-Link Discovery, Navbar Accessibility & Seed Data Tests
+
+### Fixed
+- Wired `?skill=` URL query parameter deep-linking via `useSearchParams` in `DiscoverPage.jsx` so search suggestions from `GlobalSearchModal` pre-populate and clear cleanly
+
+### Improved
+- Added `aria-label`, `aria-expanded`, `aria-haspopup`, and `Escape` key dismissal to `Navbar.jsx` search, notification, and profile dropdown controls
+
+### Added
+- Expanded `tests/matchingService.test.js` factor breakdown assertions (location, availability, experience, reputation, and `reasonSummary`)
+- Added `tests/seedData.test.js` validating referential integrity and counts across `MOCK_USERS`, `SKILL_TAXONOMY`, `INITIAL_EXCHANGES`, and `INITIAL_SERVICES`
+
+---
+
 ## [1.4.0] — Accessibility, Toast Lifecycle & Matching Unit Tests
 
 ### Fixed

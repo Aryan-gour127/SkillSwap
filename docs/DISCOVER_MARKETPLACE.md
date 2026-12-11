@@ -8,14 +8,14 @@ The Discover marketplace ([`DiscoverPage.jsx`](../src/pages/Discover/DiscoverPag
 
 `DiscoverPage` excludes `currentUser` (`user.id === currentUser.id`) and applies memoized (`useMemo`) filtering across four controls:
 
-1. **Keyword Search (`searchQuery`)**: Matches `name`, `college`, `department`, `skillsOffered[].name`, and `skillsWanted[].name`.
+1. **Keyword Search (`searchQuery`)**: Matches `name`, `college`, `department`, `skillsOffered[].name`, and `skillsWanted[].name`. Also reads and syncs the `?skill=<name>` URL query parameter via `useSearchParams()` so links from [`GlobalSearchModal`](../src/components/common/GlobalSearchModal.jsx) pre-filter the marketplace.
 2. **Category Strip (`selectedCategory`)**: Uses the 12 entries from `ALL_SKILL_CATEGORIES`:
    - `All Categories`, `Technology`, `Design`, `Creative`, `Engineering`, `Business`, `Career`, `Music`, `Marketing`, `Languages`, `Academic`, `Other`.
    - Matches if any offered or wanted skill belongs to the selected category.
 3. **Minimum Reputation (`minRating`)**: Filters by `0` (All), `4.5` (`★ 4.5+ Verified Reputation`), or `4.8` (`★ 4.8+ Top Mentor Rating`).
 4. **Campus Network (`collegeFilter`)**: Matches substring against `user.college` for `all`, `IIT`, `DTU`, `NID`, `BITS`, `SRCC`, and `Xavier`.
 
-When active filters return zero peers, an empty-state panel prompts the user to reset filters via the inline `Reset Filters` button.
+When active filters return zero peers, an empty-state panel prompts the user to reset filters via the inline `Reset Filters` button (which also clears `?skill=` from the URL).
 
 ---
 
