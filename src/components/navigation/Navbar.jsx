@@ -24,7 +24,7 @@ export const Navbar = () => {
 
   const unreadCount = notifications.filter(n => !n.read).length;
 
-  // Close dropdowns on outside click
+  // Close dropdowns on outside click or Escape
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (notifRef.current && !notifRef.current.contains(event.target)) {
@@ -34,8 +34,18 @@ export const Navbar = () => {
         setProfileMenuOpen(false);
       }
     };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setNotifOpen(false);
+        setProfileMenuOpen(false);
+      }
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const navLinks = [
@@ -104,6 +114,8 @@ export const Navbar = () => {
         <div className="flex items-center gap-2 sm:gap-3">
           {/* Quick Search Button */}
           <button
+            type="button"
+            aria-label="Open global search"
             onClick={() => setGlobalSearchOpen(true)}
             className="flex items-center gap-2 px-3 py-1.5 bg-white border-2 border-charcoal-900 shadow-editorial-sm hover:bg-cream-50 text-xs font-mono text-charcoal-700 transition-all active:translate-x-0.5 active:translate-y-0.5"
             title="Search (Ctrl+K)"
@@ -130,6 +142,10 @@ export const Navbar = () => {
           {/* Notification Bell Dropdown */}
           <div className="relative" ref={notifRef}>
             <button
+              type="button"
+              aria-label={`Notifications (${unreadCount} unread)`}
+              aria-expanded={notifOpen}
+              aria-haspopup="true"
               onClick={() => setNotifOpen(!notifOpen)}
               className="relative p-2 bg-white border-2 border-charcoal-900 shadow-editorial-sm hover:bg-cream-200 transition-all active:translate-x-0.5 active:translate-y-0.5"
             >
@@ -207,6 +223,10 @@ export const Navbar = () => {
           {/* User Profile Avatar & Switcher */}
           <div className="relative" ref={profileRef}>
             <button
+              type="button"
+              aria-label={`Account menu for ${currentUser.name}`}
+              aria-expanded={profileMenuOpen}
+              aria-haspopup="true"
               onClick={() => setProfileMenuOpen(!profileMenuOpen)}
               className="flex items-center gap-2 p-1 bg-white border-2 border-charcoal-900 shadow-editorial-sm hover:bg-cream-100 transition-all active:translate-x-0.5 active:translate-y-0.5"
             >
