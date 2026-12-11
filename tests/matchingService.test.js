@@ -84,6 +84,41 @@ describe('calculateMatchScore', () => {
     assert.ok(reciprocalResult.totalScore > oneWayResult.totalScore);
     assert.ok(reciprocalResult.totalScore >= 45 && reciprocalResult.totalScore <= 99);
     assert.equal(reciprocalResult.breakdown.location, 10);
+    assert.match(reciprocalResult.reasonSummary, /^Perfect two-way match:/);
+    assert.match(oneWayResult.reasonSummary, /^One-way match:/);
+  });
+
+  it('computes location, availability, experience, and reputation factor breakdowns accurately', () => {
+    const delhiClusterPeer = {
+      id: 'u-4',
+      name: 'Riya',
+      college: 'DTU',
+      department: 'Design',
+      location: 'Delhi NCR',
+      rating: 4.5,
+      verificationStatus: 'pending',
+      availability: ['Weekday Evenings'],
+      skillsOffered: [{ name: 'Financial Modeling', percentage: 70 }],
+      skillsWanted: [{ name: 'Music Production (Ableton)' }]
+    };
+
+    const onlinePeer = {
+      ...delhiClusterPeer,
+      id: 'u-5',
+      location: 'Mumbai'
+    };
+
+    const delhiRes = calculateMatchScore(baseUser, delhiClusterPeer);
+    const onlineRes = calculateMatchScore(baseUser, onlinePeer);
+
+    assert.equal(delhiRes.breakdown.skillCompatibility, 12);
+    assert.equal(delhiRes.breakdown.goalCompatibility, 14);
+    assert.equal(delhiRes.breakdown.availability, 12);
+    assert.equal(delhiRes.breakdown.experience, 8);
+    assert.equal(delhiRes.breakdown.location, 9);
+    assert.equal(delhiRes.breakdown.reputation, 3);
+    assert.equal(onlineRes.breakdown.location, 8);
+    assert.match(delhiRes.reasonSummary, /^High synergistic domain match across Design\.$/);
   });
 });
 
