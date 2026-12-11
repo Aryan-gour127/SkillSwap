@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Search, Filter, Compass, SlidersHorizontal, Sparkles, X, Check } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { UserCard } from '../../components/cards/UserCard';
@@ -8,11 +9,17 @@ import { Starburst, ComicBadge } from '../../components/common/GraphicAccents';
 
 export const DiscoverPage = () => {
   const { users, currentUser } = useApp();
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const skillParam = searchParams.get('skill') || '';
+
+  const [searchQuery, setSearchQuery] = useState(skillParam);
   const [selectedCategory, setSelectedCategory] = useState('All Categories');
-  const [modeFilter, setModeFilter] = useState('all'); // all | teach | learn
   const [minRating, setMinRating] = useState(0);
   const [collegeFilter, setCollegeFilter] = useState('all');
+
+  useEffect(() => {
+    setSearchQuery(skillParam);
+  }, [skillParam]);
 
   const filteredUsers = useMemo(() => {
     return users.filter(user => {
@@ -83,7 +90,12 @@ export const DiscoverPage = () => {
             <Search className="w-4 h-4 text-charcoal-600 absolute left-3 top-3.5" />
             {searchQuery && (
               <button
-                onClick={() => setSearchQuery('')}
+                type="button"
+                aria-label="Clear search"
+                onClick={() => {
+                  setSearchQuery('');
+                  if (skillParam) setSearchParams({});
+                }}
                 className="absolute right-3 top-3 text-xs font-mono font-bold text-charcoal-500"
               >
                 ✕
@@ -147,11 +159,13 @@ export const DiscoverPage = () => {
         </span>
         {(searchQuery || selectedCategory !== 'All Categories' || minRating > 0 || collegeFilter !== 'all') && (
           <button
+            type="button"
             onClick={() => {
               setSearchQuery('');
               setSelectedCategory('All Categories');
               setMinRating(0);
               setCollegeFilter('all');
+              if (skillParam) setSearchParams({});
             }}
             className="text-coral-600 hover:underline font-bold"
           >
