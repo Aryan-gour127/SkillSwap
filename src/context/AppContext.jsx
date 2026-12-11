@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import {
   INITIAL_CURRENT_USER,
   MOCK_USERS,
@@ -86,13 +86,35 @@ export function AppProvider({ children }) {
     localStorage.setItem('skillswap_notifications', JSON.stringify(notifications));
   }, [notifications]);
 
+  const toastTimeoutRef = useRef(null);
+
+  const dismissToast = useCallback(() => {
+    if (toastTimeoutRef.current) {
+      clearTimeout(toastTimeoutRef.current);
+      toastTimeoutRef.current = null;
+    }
+    setActiveToast(null);
+  }, []);
+
   // Trigger Toast Notification
-  const showToast = (message, type = "success") => {
+  const showToast = useCallback((message, type = "success") => {
+    if (toastTimeoutRef.current) {
+      clearTimeout(toastTimeoutRef.current);
+    }
     setActiveToast({ id: Date.now(), message, type });
-    setTimeout(() => {
+    toastTimeoutRef.current = setTimeout(() => {
+      toastTimeoutRef.current = null;
       setActiveToast(null);
     }, 4000);
-  };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimeoutRef.current) {
+        clearTimeout(toastTimeoutRef.current);
+      }
+    };
+  }, []);
 
   // Trigger Celebration Confetti
   const triggerConfetti = () => {
@@ -366,6 +388,7 @@ export function AppProvider({ children }) {
         setGlobalSearchOpen,
         activeToast,
         showToast,
+        dismissToast,
         triggerConfetti,
         addOfferedSkill,
         removeOfferedSkill,

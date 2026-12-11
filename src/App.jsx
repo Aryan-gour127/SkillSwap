@@ -37,7 +37,7 @@ import { SettingsPage } from './pages/Settings/SettingsPage';
 
 function AppLayout({ children }) {
   const location = useLocation();
-  const { activeToast, showToast } = useApp();
+  const { activeToast, dismissToast } = useApp();
 
   const isPublicAuthPage = ['/', '/login', '/register', '/forgot-password', '/onboarding'].includes(location.pathname);
 
@@ -55,7 +55,7 @@ function AppLayout({ children }) {
       {/* Global Modals & Widgets */}
       <GlobalSearchModal />
       <AIAssistantModal />
-      <Toast toast={activeToast} onClose={() => {}} />
+      <Toast toast={activeToast} onClose={dismissToast} />
     </div>
   );
 }

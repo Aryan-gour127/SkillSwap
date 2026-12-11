@@ -63,8 +63,6 @@ export const RatingStars = ({ rating = 5.0, count = null, size = "sm", interacti
 };
 
 export const Toast = ({ toast, onClose }) => {
-  if (!toast) return null;
-
   const icons = {
     success: <CheckCircle className="w-5 h-5 text-emerald-600 flex-shrink-0" />,
     error: <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0" />,
@@ -78,17 +76,26 @@ export const Toast = ({ toast, onClose }) => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 animate-bounce-short">
-      <div className={`flex items-center gap-3 px-4 py-3 bg-white border-2 border-charcoal-900 shadow-editorial-lg max-w-md ${bgColors[toast.type] || ''}`}>
-        {icons[toast.type] || icons.info}
-        <p className="text-sm font-medium text-charcoal-900 flex-1">{toast.message}</p>
-        <button
-          onClick={onClose}
-          className="text-xs font-mono font-bold text-charcoal-500 hover:text-charcoal-900 ml-2"
-        >
-          ✕
-        </button>
-      </div>
+    <div
+      role="region"
+      aria-label="Notifications"
+      aria-live="polite"
+      className="fixed bottom-6 right-6 z-50 pointer-events-none"
+    >
+      {toast && (
+        <div className={`pointer-events-auto animate-bounce-short flex items-center gap-3 px-4 py-3 bg-white border-2 border-charcoal-900 shadow-editorial-lg max-w-md ${bgColors[toast.type] || ''}`}>
+          {icons[toast.type] || icons.info}
+          <p className="text-sm font-medium text-charcoal-900 flex-1">{toast.message}</p>
+          <button
+            type="button"
+            aria-label="Dismiss notification"
+            onClick={onClose}
+            className="text-xs font-mono font-bold text-charcoal-500 hover:text-charcoal-900 ml-2"
+          >
+            ✕
+          </button>
+        </div>
+      )}
     </div>
   );
 };
