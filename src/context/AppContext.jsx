@@ -9,8 +9,21 @@ import {
   INITIAL_NOTIFICATIONS,
   SKILL_TAXONOMY
 } from '../data/seedData';
-import { getRankedMatches, calculateMatchScore } from '../services/matchingService';
+import { getRankedMatches } from '../services/matchingService';
+import { computeWeightedReputation } from '../utils/formatters';
 import confetti from 'canvas-confetti';
+
+const INITIAL_CHAT_THREADS = {
+  "user-2": [
+    { id: "m-1", senderId: "user-2", text: "Hey Aryan! Excited to swap Python for Blender. I have my character base mesh ready.", timestamp: "Yesterday 4:15 PM" },
+    { id: "m-2", senderId: "user-aryan-1", text: "Awesome Aarav! I set up the FastAPI boilerplate so we can build the backend endpoint in our next session.", timestamp: "Yesterday 4:30 PM" },
+    { id: "m-3", senderId: "user-2", text: "Perfect! Let's jump into the room at 6:30 PM.", timestamp: "Today 2:10 PM" }
+  ],
+  "user-3": [
+    { id: "m-1", senderId: "user-3", text: "Hi Aryan, I saw your React portfolio projects! Would love to learn how you structure Framer Motion variants.", timestamp: "2 days ago" },
+    { id: "m-2", senderId: "user-aryan-1", text: "Hey Riya! I'd love to swap that for your Figma token workflows.", timestamp: "2 days ago" }
+  ]
+};
 
 const AppContext = createContext();
 
@@ -57,17 +70,7 @@ export function AppProvider({ children }) {
   const [activeToast, setActiveToast] = useState(null);
 
   // Chat threads state
-  const [chatThreads, setChatThreads] = useState({
-    "user-2": [
-      { id: "m-1", senderId: "user-2", text: "Hey Aryan! Excited to swap Python for Blender. I have my character base mesh ready.", timestamp: "Yesterday 4:15 PM" },
-      { id: "m-2", senderId: "user-aryan-1", text: "Awesome Aarav! I set up the FastAPI boilerplate so we can build the backend endpoint in our next session.", timestamp: "Yesterday 4:30 PM" },
-      { id: "m-3", senderId: "user-2", text: "Perfect! Let's jump into the room at 6:30 PM.", timestamp: "Today 2:10 PM" }
-    ],
-    "user-3": [
-      { id: "m-1", senderId: "user-3", text: "Hi Aryan, I saw your React portfolio projects! Would love to learn how you structure Framer Motion variants.", timestamp: "2 days ago" },
-      { id: "m-2", senderId: "user-aryan-1", text: "Hey Riya! I'd love to swap that for your Figma token workflows.", timestamp: "2 days ago" }
-    ]
-  });
+  const [chatThreads, setChatThreads] = useState(INITIAL_CHAT_THREADS);
 
   // Persist key state
   useEffect(() => {
@@ -81,6 +84,14 @@ export function AppProvider({ children }) {
   useEffect(() => {
     localStorage.setItem('skillswap_transactions', JSON.stringify(transactions));
   }, [transactions]);
+
+  useEffect(() => {
+    localStorage.setItem('skillswap_communities', JSON.stringify(communities));
+  }, [communities]);
+
+  useEffect(() => {
+    localStorage.setItem('skillswap_services', JSON.stringify(services));
+  }, [services]);
 
   useEffect(() => {
     localStorage.setItem('skillswap_notifications', JSON.stringify(notifications));
@@ -262,7 +273,7 @@ export function AppProvider({ children }) {
       credits: prev.credits + creditBonus,
       teachingHours: prev.teachingHours + 1,
       completedExchanges: prev.completedExchanges + 1,
-      reputation: Number(((prev.reputation * prev.completedExchanges + rating) / (prev.completedExchanges + 1)).toFixed(1))
+      reputation: computeWeightedReputation(prev.reputation, prev.completedExchanges, rating)
     }));
 
     // Add ledger transaction
@@ -293,6 +304,49 @@ export function AppProvider({ children }) {
     showToast(`Exchange completed! +10 Skill Credits earned 🎉`);
   };
 
+  // Add new Skill Circle
+  const addCommunity = ({ name, category = "Technology", description, skills = [] }) => {
+    const newCircle = {
+      id: `circ-${Date.now()}`,
+      name,
+      category,
+      description,
+      membersCount: 1,
+      skills: skills.length > 0 ? skills : [category, "Peer Learning"],
+      moderator: `${currentUser.name} (${currentUser.college})`,
+      bannerColor: "bg-coral-500",
+      recentPosts: 0,
+      studyJamsCount: 1
+    };
+    setCommunities(prev => [newCircle, ...prev]);
+    showToast(`Circle "${name}" created! Campus peers have been notified.`);
+    return newCircle;
+  };
+
+  // Publish new Paid Student Service
+  const addService = ({ title, category = "Technology", description, price = 499, deliveryTime = "2 Days", skills = [] }) => {
+    const newService = {
+      id: `srv-${Date.now()}`,
+      creatorId: currentUser.id,
+      creatorName: currentUser.name,
+      creatorAvatar: currentUser.avatar,
+      creatorCollege: currentUser.college,
+      title,
+      description,
+      category,
+      price: Number(price) || 499,
+      deliveryTime,
+      rating: currentUser.rating || 4.9,
+      reviewsCount: 0,
+      skills: skills.length > 0 ? skills : [category],
+      completedOrders: 0
+    };
+    setServices(prev => [newService, ...prev]);
+    triggerConfetti();
+    showToast(`Service "${title}" published to campus marketplace!`);
+    return newService;
+  };
+
   // Send a chat message
   const sendMessage = (partnerId, text) => {
     if (!text.trim()) return;
@@ -310,7 +364,6 @@ export function AppProvider({ children }) {
 
     // Simulated peer auto-reply after 1.5s
     setTimeout(() => {
-      const partner = users.find(u => u.id === partnerId);
       const responses = [
         "Sounds good! Looking forward to our session.",
         "Got it! I will prepare the resource materials beforehand.",
@@ -318,7 +371,7 @@ export function AppProvider({ children }) {
         "Thanks for the update! Excited to learn together."
       ];
       const randomResponse = responses[Math.floor(Math.random() * responses.length)];
-      
+
       setChatThreads(prev => ({
         ...prev,
         [partnerId]: [
@@ -363,6 +416,7 @@ export function AppProvider({ children }) {
     setCommunities(INITIAL_COMMUNITIES);
     setServices(INITIAL_SERVICES);
     setNotifications(INITIAL_NOTIFICATIONS);
+    setChatThreads(INITIAL_CHAT_THREADS);
     showToast("Demo state reset to initial default.");
   };
 
@@ -397,6 +451,8 @@ export function AppProvider({ children }) {
         proposeExchange,
         acceptExchange,
         completeExchange,
+        addCommunity,
+        addService,
         sendMessage,
         markNotificationAsRead,
         markAllNotificationsAsRead,
