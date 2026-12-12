@@ -34,6 +34,7 @@ import { CreateServicePage } from './pages/Services/CreateServicePage';
 import { CollegeAdminPage } from './pages/College/CollegeAdminPage';
 import { AdminDashboardPage } from './pages/Admin/AdminDashboardPage';
 import { SettingsPage } from './pages/Settings/SettingsPage';
+import { ErrorBoundary } from './components/common/ErrorBoundary';
 
 function AppLayout({ children }) {
   const location = useLocation();
@@ -65,7 +66,8 @@ export function App() {
     <AppProvider>
       <BrowserRouter>
         <AppLayout>
-          <Routes>
+          <ErrorBoundary>
+            <Routes>
             {/* Public / Auth */}
             <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<LoginPage />} />
@@ -94,7 +96,8 @@ export function App() {
 
             {/* Fallback */}
             <Route path="*" element={<DashboardPage />} />
-          </Routes>
+            </Routes>
+          </ErrorBoundary>
         </AppLayout>
       </BrowserRouter>
     </AppProvider>
