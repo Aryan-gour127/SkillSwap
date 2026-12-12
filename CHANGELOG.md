@@ -4,6 +4,23 @@ All notable changes and documentation milestones for **SkillSwap** are recorded 
 
 ---
 
+## [1.6.0] — Pure Services, Persistence, ErrorBoundary & Test Expansion
+
+### Added
+- `src/utils/formatters.js` pure helpers (`formatCurrencyINR`, `formatCredits`, `computeWeightedReputation`, `getVerificationTier`) with unit tests in `tests/formatters.test.js`
+- `src/services/aiAdvisorService.js` contextual reply generator with unit tests in `tests/aiAdvisorService.test.js`
+- `tests/serverSchemas.test.js` validating `User` & `Exchange` model enums and `.env.example` keys
+- `src/components/common/StateViews.jsx` (`EmptyState`, `ErrorState`) and `src/components/common/ErrorBoundary.jsx` wrapping routes in `App.jsx`
+- `addCommunity` and `addService` actions with `localStorage` persistence in `AppContext.jsx`
+- Per-exchange `localStorage` scratchpad sync (`skillswap_notes_<id>`) and real `.md` download in `ExchangeDetailPage.jsx`
+
+### Fixed & Improved
+- Personalized `LoginPage.jsx` welcome toast using matched user's first name
+- Computed `PassportPage.jsx` level badge and 5-tier progression dynamically from user stats
+- Added `role="dialog"`, `aria-modal`, `Escape` closing in `AIAssistantModal.jsx`, `aria-pressed` in `CreditsPage.jsx`, and `aria-label` in `MessagesPage.jsx`
+
+---
+
 ## [1.5.0] — Deep-Link Discovery, Navbar Accessibility & Seed Data Tests
 
 ### Fixed
