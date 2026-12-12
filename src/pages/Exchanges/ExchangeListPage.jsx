@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Repeat, Plus, CheckCircle, Clock, Calendar, ArrowRightLeft, Sparkles } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Repeat, Plus } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { ExchangeCard } from '../../components/cards/ExchangeCard';
 import { Button } from '../../components/common/Button';
-import { Starburst, ComicBadge } from '../../components/common/GraphicAccents';
+import { EmptyState } from '../../components/common/StateViews';
+import { Starburst } from '../../components/common/GraphicAccents';
 import { NewExchangeModal } from '../../components/exchange/NewExchangeModal';
 
 export const ExchangeListPage = () => {
   const { exchanges, users, currentUser } = useApp();
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('all'); // all | active | scheduled | requested | completed
   const [newModalOpen, setNewModalOpen] = useState(false);
 
@@ -95,15 +97,13 @@ export const ExchangeListPage = () => {
 
       {/* Exchange Cards Grid */}
       {filteredExchanges.length === 0 ? (
-        <div className="p-12 text-center border-2 border-dashed border-charcoal-400 bg-white font-mono space-y-3">
-          <p className="text-sm font-bold text-charcoal-900">No exchanges found in this tab.</p>
-          <p className="text-xs text-charcoal-600">Discover peers and propose your next mutual skill swap!</p>
-          <Link to="/matches">
-            <Button variant="primary" size="sm">
-              Browse AI Matches →
-            </Button>
-          </Link>
-        </div>
+        <EmptyState
+          icon={Repeat}
+          title="No exchanges found in this tab."
+          description="Discover peers and propose your next mutual skill swap!"
+          actionLabel="Browse AI Matches →"
+          onAction={() => navigate('/matches')}
+        />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredExchanges.map((exch) => (

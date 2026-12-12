@@ -5,6 +5,7 @@ import { useApp } from '../../context/AppContext';
 import { UserCard } from '../../components/cards/UserCard';
 import { ALL_SKILL_CATEGORIES } from '../../data/seedData';
 import { Button } from '../../components/common/Button';
+import { EmptyState } from '../../components/common/StateViews';
 import { Starburst, ComicBadge } from '../../components/common/GraphicAccents';
 
 export const DiscoverPage = () => {
@@ -176,10 +177,18 @@ export const DiscoverPage = () => {
 
       {/* User Grid */}
       {filteredUsers.length === 0 ? (
-        <div className="p-12 text-center border-2 border-dashed border-charcoal-400 bg-white font-mono space-y-2">
-          <p className="text-sm font-bold text-charcoal-900">No peers found matching your filter criteria.</p>
-          <p className="text-xs text-charcoal-600">Try broadening your search query or switching categories.</p>
-        </div>
+        <EmptyState
+          title="No peers found matching your filter criteria."
+          description="Try broadening your search query or switching categories."
+          actionLabel="Reset Filters"
+          onAction={() => {
+            setSearchQuery('');
+            setSelectedCategory('All Categories');
+            setMinRating(0);
+            setCollegeFilter('all');
+            if (skillParam) setSearchParams({});
+          }}
+        />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredUsers.map((user) => (
