@@ -44,4 +44,4 @@ Implemented in [`ServiceDetailPage.jsx`](../src/pages/Services/ServiceDetailPage
 
 Implemented in [`CreateServicePage.jsx`](../src/pages/Services/CreateServicePage.jsx):
 - **Fields**: `title`, `category` (`Design`, `Technology`, `Creative`, `Business`, `Career`), `price` (`₹199`–`₹9999`, default `499`), `deliveryTime` (default `2 Days`), and `description`.
-- Submitting triggers celebratory confetti, displays a confirmation toast, and navigates back to `/services`.
+- Submitting calls `addService()` in `AppContext` (persisted via `skillswap_services`), triggers celebratory confetti, displays a confirmation toast, and navigates back to `/services`.
