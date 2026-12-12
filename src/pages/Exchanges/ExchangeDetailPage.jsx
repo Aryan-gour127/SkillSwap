@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Video, Mic, Share2, MessageSquare, Clock, Calendar, CheckCircle, Award, Coins, Sparkles, FileText, Send } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -6,17 +6,38 @@ import { Button } from '../../components/common/Button';
 import { CompleteExchangeModal } from '../../components/exchange/CompleteExchangeModal';
 import { Starburst, ComicBadge } from '../../components/common/GraphicAccents';
 
+const DEFAULT_SESSION_NOTES = `# Session Notes & Code Snippets\n\n1. Project Architecture overview.\n2. Key API endpoints configured in FastAPI.\n3. Shader nodes setup in Blender (Diffuse + Roughness map).\n4. Next Step: Export GLTF with embedded animations.`;
+
 export const ExchangeDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { exchanges, currentUser, showToast } = useApp();
   const [completeModalOpen, setCompleteModalOpen] = useState(false);
   const [inCall, setInCall] = useState(false);
-  const [notes, setNotes] = useState(
-    `# Session Notes & Code Snippets\n\n1. Project Architecture overview.\n2. Key API endpoints configured in FastAPI.\n3. Shader nodes setup in Blender (Diffuse + Roughness map).\n4. Next Step: Export GLTF with embedded animations.`
-  );
 
   const exchange = exchanges.find(e => e.id === id) || exchanges[0];
+  const notesStorageKey = `skillswap_notes_${exchange.id}`;
+
+  const [notes, setNotes] = useState(() => {
+    return localStorage.getItem(notesStorageKey) || DEFAULT_SESSION_NOTES;
+  });
+
+  useEffect(() => {
+    localStorage.setItem(notesStorageKey, notes);
+  }, [notesStorageKey, notes]);
+
+  const handleExportMarkdown = () => {
+    const blob = new Blob([notes], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `skillswap-notes-${exchange.id}.md`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    showToast("Notes exported as Markdown file!");
+  };
 
   const handleToggleCall = () => {
     setInCall(!inCall);
@@ -202,7 +223,8 @@ export const ExchangeDetailPage = () => {
             <div className="flex justify-between items-center text-xs font-mono text-charcoal-500 pt-1">
               <span>Synced with {exchange.partnerName}</span>
               <button
-                onClick={() => showToast("Notes exported to your Skill Passport repository!")}
+                type="button"
+                onClick={handleExportMarkdown}
                 className="font-bold text-coral-600 hover:underline"
               >
                 Export Notes to Markdown →
