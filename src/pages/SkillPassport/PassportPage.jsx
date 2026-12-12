@@ -4,9 +4,11 @@ import { useApp } from '../../context/AppContext';
 import { Button } from '../../components/common/Button';
 import { ProgressBar } from '../../components/common/FeedbackComponents';
 import { Starburst, ComicBadge, SkillSwapLogo } from '../../components/common/GraphicAccents';
+import { VERIFICATION_TIERS, getVerificationTier } from '../../utils/formatters';
 
 export const PassportPage = () => {
   const { currentUser, showToast } = useApp();
+  const currentTier = getVerificationTier(currentUser);
 
   const handlePrint = () => {
     window.print();
@@ -78,7 +80,7 @@ export const PassportPage = () => {
                 className="w-28 h-28 object-cover border-3 border-charcoal-900 shadow-editorial-sm"
               />
               <div className="absolute -bottom-2 -right-2 bg-sun-400 border border-charcoal-900 font-mono text-[9px] font-black px-1.5 py-0.5 shadow-editorial-sm">
-                LEVEL 4
+                LEVEL {currentTier.level}
               </div>
             </div>
           </div>
@@ -154,26 +156,26 @@ export const PassportPage = () => {
         <div className="p-5 bg-sun-50 border-2 border-charcoal-900 space-y-3 font-mono text-xs">
           <h5 className="font-bold text-charcoal-900 uppercase">Skill Verification Progression:</h5>
           <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 text-center text-[11px]">
-            <div className="p-2 bg-white border border-charcoal-400">
-              <div className="font-bold text-charcoal-600">1. Novice</div>
-              <div className="text-[9px] text-charcoal-500">Self Declared</div>
-            </div>
-            <div className="p-2 bg-white border border-charcoal-400">
-              <div className="font-bold text-charcoal-700">2. Learner</div>
-              <div className="text-[9px] text-charcoal-500">Active Study</div>
-            </div>
-            <div className="p-2 bg-white border border-charcoal-400">
-              <div className="font-bold text-charcoal-800">3. Contributor</div>
-              <div className="text-[9px] text-charcoal-500">3+ Exchanges</div>
-            </div>
-            <div className="p-2 bg-coral-500 text-white border border-charcoal-900 font-bold">
-              <div>4. Expert (Current)</div>
-              <div className="text-[9px] text-cream-100">10+ Exchanges</div>
-            </div>
-            <div className="p-2 bg-white border border-charcoal-400">
-              <div className="font-bold text-charcoal-900">5. Mentor</div>
-              <div className="text-[9px] text-charcoal-500">50+ Hours</div>
-            </div>
+            {VERIFICATION_TIERS.map((tier) => {
+              const isCurrent = tier.level === currentTier.level;
+              return (
+                <div
+                  key={tier.level}
+                  className={
+                    isCurrent
+                      ? 'p-2 bg-coral-500 text-white border border-charcoal-900 font-bold'
+                      : 'p-2 bg-white border border-charcoal-400'
+                  }
+                >
+                  <div className={isCurrent ? '' : 'font-bold text-charcoal-800'}>
+                    {tier.level}. {tier.name}{isCurrent ? ' (Current)' : ''}
+                  </div>
+                  <div className={`text-[9px] ${isCurrent ? 'text-cream-100' : 'text-charcoal-500'}`}>
+                    {tier.requirement}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
