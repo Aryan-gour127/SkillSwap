@@ -88,11 +88,27 @@ export const ServicesListPage = () => {
       </div>
 
       {/* Services Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredServices.map((service) => (
-          <ServiceCard key={service.id} service={service} />
-        ))}
-      </div>
+      {filteredServices.length === 0 ? (
+        <div className="p-10 text-center border-2 border-dashed border-charcoal-400 bg-white font-mono space-y-3">
+          <p className="text-sm font-bold text-charcoal-900">No student services match your current filters.</p>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              setSelectedCategory('All');
+              setSearchQuery('');
+            }}
+          >
+            Reset Filters
+          </Button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredServices.map((service) => (
+            <ServiceCard key={service.id} service={service} />
+          ))}
+        </div>
+      )}
     </div>
   );
 };

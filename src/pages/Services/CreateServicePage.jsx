@@ -5,7 +5,7 @@ import { useApp } from '../../context/AppContext';
 import { Button } from '../../components/common/Button';
 
 export const CreateServicePage = () => {
-  const { currentUser, showToast, triggerConfetti } = useApp();
+  const { addService } = useApp();
   const navigate = useNavigate();
 
   const [title, setTitle] = useState('');
@@ -18,8 +18,13 @@ export const CreateServicePage = () => {
     e.preventDefault();
     if (!title.trim()) return;
 
-    triggerConfetti();
-    showToast(`Service "${title}" published to campus marketplace!`);
+    addService({
+      title: title.trim(),
+      category,
+      description: description.trim(),
+      price,
+      deliveryTime
+    });
     navigate('/services');
   };
 
