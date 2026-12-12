@@ -47,14 +47,16 @@ Custom Tailwind shadows and `@layer components` utilities:
 - **`MatchScoreBadge.jsx`**: `MatchScoreBadge` (SVG circular progress ring) and `MatchBreakdownBar`.
 - **`Modal.jsx`**: Accessible framed modal with `Escape` key handler and body scroll lock.
 - **`FeedbackComponents.jsx`**: `ProgressBar`, interactive `RatingStars`, and `Toast`.
+- **`StateViews.jsx`**: Reusable `EmptyState` and `ErrorState` editorial panels.
+- **`ErrorBoundary.jsx`**: Route-level error boundary rendering `ErrorState`.
 - **`GlobalSearchModal.jsx`**: `Cmd/Ctrl + K` global search across students, skills taxonomy, circles, and services.
 
 ### Navigation (`src/components/navigation/`)
-- **`Navbar.jsx`**: Campus status top bar, desktop links (`Discover`, `AI Matches`, `Exchanges`, `Community`, `Services`, `Passport`), `⌘K` search button, credit pill, notification drawer, and demo persona switcher.
+- **`Navbar.jsx`**: Campus status top bar, desktop links (`Discover`, `AI Matches`, `Exchanges`, `Community`, `Services`, `Passport`), `⌘K` search button, credit pill, notification drawer, demo persona switcher, `Escape` dismissal, and `aria-label`/`aria-expanded` attributes.
 - **`MobileNav.jsx`**: Fixed 6-tab bottom bar for mobile/tablet (`Home`, `Discover`, `Matches`, `Exchanges`, `Messages`, `Profile`) with active exchange count badge.
 - **`Footer.jsx`**: Editorial manifesto, platform links, and campus newsletter dispatch input.
 
 ### Domain Cards & Modals
 - **`cards/`**: `MatchCard`, `UserCard`, `ExchangeCard`, `ServiceCard`, `CommunityCard`
 - **`exchange/`**: `NewExchangeModal`, `CompleteExchangeModal`
-- **`ai/`**: `AIAssistantModal` (floating `Ask SkillSwap AI` assistant with quick prompt chips)
+- **`ai/`**: `AIAssistantModal` (floating `Ask SkillSwap AI` assistant backed by `aiAdvisorService.js`, with `Escape` key dismissal and dialog ARIA attributes)

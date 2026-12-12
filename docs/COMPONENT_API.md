@@ -74,3 +74,11 @@ Locks `document.body.style.overflow = 'hidden'` while mounted and open, applies 
 - **`ComicBadge`**: `{ text = "NEW", bg = "bg-sun-400", textColor = "text-charcoal-900", className = "" }` — tilted `-3deg` comic stamp.
 - **`SkillSwapLogo`**: `{ size = "md", withText = true, className = "" }` — `sm`, `md`, `lg` monogram with optional wordmark.
 - **`EditorialFrame`**: `{ children, className = "", header = null, footer = null }` — bordered container with optional header/footer strips.
+
+---
+
+## 7. State Views & Error Recovery (`StateViews.jsx`, `ErrorBoundary.jsx`)
+
+- **`EmptyState`**: `{ icon = Compass, title, description, actionLabel = null, onAction = null }` — reusable empty-state card used in `DiscoverPage` and `ExchangeListPage`.
+- **`ErrorState`**: `{ title, description, actionLabel = 'Reload Page', onAction = null }` — `role="alert"` error panel with retry CTA.
+- **`ErrorBoundary`**: Class boundary wrapping `<Routes>` in [`src/App.jsx`](../src/App.jsx) that catches runtime render errors and renders `ErrorState` with a `Try Again` reset handler.
