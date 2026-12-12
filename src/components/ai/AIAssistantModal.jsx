@@ -1,11 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Sparkles, Send, X, Bot, User, ArrowRight, Lightbulb, Compass, Award } from 'lucide-react';
+import { Sparkles, Send, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { Starburst, ComicBadge } from '../common/GraphicAccents';
 import { Button } from '../common/Button';
+import { AI_ADVISOR_PROMPTS, generateAIAdvisorReply } from '../../services/aiAdvisorService';
 
 export const AIAssistantModal = () => {
-  const { isAIAssistantOpen, setIsAIAssistantOpen, currentUser, users, skillsTaxonomy } = useApp();
+  const { isAIAssistantOpen, setIsAIAssistantOpen, currentUser, users } = useApp();
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState([
     {
@@ -17,20 +17,25 @@ export const AIAssistantModal = () => {
   const [loading, setLoading] = useState(false);
   const messagesEndRef = useRef(null);
 
-  const samplePrompts = [
-    "Who can teach me Blender & 3D art?",
-    "What should I learn to become a creative frontend dev?",
-    "How can I boost my Skill Passport reputation?",
-    "Find people who can help me build a game."
-  ];
-
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && isAIAssistantOpen) {
+        setIsAIAssistantOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isAIAssistantOpen, setIsAIAssistantOpen]);
+
   if (!isAIAssistantOpen) {
     return (
       <button
+        type="button"
+        aria-label="Ask SkillSwap AI"
         onClick={() => setIsAIAssistantOpen(true)}
         className="fixed bottom-20 lg:bottom-6 right-6 z-40 flex items-center gap-2.5 px-4 py-3 bg-coral-500 text-white font-display font-extrabold text-sm border-2 border-charcoal-900 shadow-editorial-lg hover:bg-coral-600 hover:-translate-y-1 transition-all active:translate-x-0.5 active:translate-y-0.5 group ai-assistant-btn"
       >
@@ -57,24 +62,8 @@ export const AIAssistantModal = () => {
     setInput('');
     setLoading(true);
 
-    // AI Semantic Answer Generation
     setTimeout(() => {
-      let aiReply = "";
-      const q = query.toLowerCase();
-
-      if (q.includes("blender") || q.includes("3d")) {
-        const aarav = users.find(u => u.name.includes("Aarav"));
-        aiReply = `Found **2 top campus peers** for Blender 3D:\n\n1. **Aarav Sharma (DTU)** — 92% Match. Expert in Blender geometry nodes & Three.js. You can teach him **Python & FastAPI** in return!\n2. **Kabir Verma (IIT Bombay)** — SolidWorks & 3D Prototyping expert.\n\n*Pro-tip: Propose a 60-minute swap with Aarav directly from your AI Matches tab.*`;
-      } else if (q.includes("frontend") || q.includes("roadmap")) {
-        aiReply = `### Recommended 2026 Creative Frontend Roadmap:\n1. **Master React 19 & Next.js Server Actions** (You're at 88%)\n2. **WebGL Shaders & Three.js** — Learn from Aarav Sharma\n3. **Figma Token Architectures** — Learn from Riya Sen (NID)\n4. **Motion Orchestration** — Practice Framer Motion layout animations.`;
-      } else if (q.includes("passport") || q.includes("reputation")) {
-        aiReply = `Your current Skill Passport score is **4.8/5.0** with **38 teaching hours** logged. Here are 3 steps to reach **Mentor Level 5**:\n\n- Complete **2 more verified exchanges** in UI/UX or React.\n- Host a 30-min Community Workshop in the **Web & Creative Dev Circle** (+30 Credits).\n- Submit your Godot 2D Physics repo for peer validation.`;
-      } else if (q.includes("game")) {
-        aiReply = `Awesome! For game development, you offer **Godot Engine (74%)**. You can team up with:\n\n- **Dev Patel (St. Xavier's)** — Video & DaVinci storytelling for cinematics\n- **Aarav Sharma (DTU)** — Low-poly 3D models in Blender\n- **Rohan Gupta (Ashoka)** — Custom sound design & dynamic music in Ableton`;
-      } else {
-        aiReply = `Based on your profile (**Aryan Gour**, IIT Delhi) and your goal to master **Blender & Three.js**, I recommend proposing a swap with **Aarav Sharma** (92% compatibility). You can also earn +10 credits by accepting pending requests in your exchanges dashboard!`;
-      }
-
+      const aiReply = generateAIAdvisorReply(query, currentUser, users);
       setMessages(prev => [
         ...prev,
         {
@@ -88,7 +77,12 @@ export const AIAssistantModal = () => {
   };
 
   return (
-    <div className="fixed inset-0 sm:inset-auto sm:bottom-6 sm:right-6 z-50 w-full sm:w-[440px] h-full sm:h-[600px] flex flex-col bg-cream-50 border-2 border-charcoal-900 shadow-editorial-lg overflow-hidden animate-fade-in">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="SkillSwap AI Advisor"
+      className="fixed inset-0 sm:inset-auto sm:bottom-6 sm:right-6 z-50 w-full sm:w-[440px] h-full sm:h-[600px] flex flex-col bg-cream-50 border-2 border-charcoal-900 shadow-editorial-lg overflow-hidden animate-fade-in"
+    >
       {/* Header */}
       <div className="border-b-2 border-charcoal-900 bg-charcoal-900 text-cream-50 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
@@ -104,6 +98,8 @@ export const AIAssistantModal = () => {
           </div>
         </div>
         <button
+          type="button"
+          aria-label="Close SkillSwap AI Advisor"
           onClick={() => setIsAIAssistantOpen(false)}
           className="p-1 hover:bg-charcoal-800 text-cream-200 hover:text-white border border-transparent hover:border-charcoal-700"
         >
@@ -153,9 +149,10 @@ export const AIAssistantModal = () => {
 
       {/* Suggestion Chips */}
       <div className="p-2.5 bg-cream-200 border-t border-charcoal-900 overflow-x-auto whitespace-nowrap flex gap-1.5 text-xs no-scrollbar">
-        {samplePrompts.map((prompt, idx) => (
+        {AI_ADVISOR_PROMPTS.map((prompt, idx) => (
           <button
             key={idx}
+            type="button"
             onClick={() => handleSend(prompt)}
             className="px-2.5 py-1 bg-white border border-charcoal-900 font-mono text-[11px] hover:bg-coral-500 hover:text-white transition-colors flex-shrink-0 shadow-editorial-sm"
           >
