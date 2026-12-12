@@ -8,7 +8,7 @@ import { Modal } from '../../components/common/Modal';
 import { Starburst, ComicBadge } from '../../components/common/GraphicAccents';
 
 export const CommunityListPage = () => {
-  const { communities, showToast } = useApp();
+  const { communities, addCommunity } = useApp();
   const [search, setSearch] = useState('');
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [newCircleName, setNewCircleName] = useState('');
@@ -24,8 +24,14 @@ export const CommunityListPage = () => {
   const handleCreateCircle = (e) => {
     e.preventDefault();
     if (!newCircleName.trim()) return;
+    addCommunity({
+      name: newCircleName.trim(),
+      category: newCircleCategory,
+      description: newCircleDesc.trim()
+    });
+    setNewCircleName('');
+    setNewCircleDesc('');
     setCreateModalOpen(false);
-    showToast(`Circle "${newCircleName}" created! Campus peers have been notified.`);
   };
 
   return (
@@ -78,11 +84,20 @@ export const CommunityListPage = () => {
       </div>
 
       {/* Circle Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredCommunities.map((community) => (
-          <CommunityCard key={community.id} community={community} />
-        ))}
-      </div>
+      {filteredCommunities.length === 0 ? (
+        <div className="p-10 text-center border-2 border-dashed border-charcoal-400 bg-white font-mono space-y-3">
+          <p className="text-sm font-bold text-charcoal-900">No Skill Circles match "{search}".</p>
+          <Button variant="secondary" size="sm" onClick={() => setSearch('')}>
+            Clear Search
+          </Button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredCommunities.map((community) => (
+            <CommunityCard key={community.id} community={community} />
+          ))}
+        </div>
+      )}
 
       {/* Create Circle Modal */}
       {createModalOpen && (
