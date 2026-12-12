@@ -13,18 +13,22 @@ export const LoginPage = () => {
 
   const handleLogin = (e) => {
     e.preventDefault();
-    const found = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+    const found = users.find(u => u.email.toLowerCase() === email.trim().toLowerCase());
     if (found) {
       switchUser(found.id);
+      showToast(`Welcome back, ${found.name.split(' ')[0]}! Logged into SkillSwap.`);
+    } else {
+      showToast("Signed in with demo session. Explore SkillSwap!", "info");
     }
-    showToast("Welcome back, Aryan! Logged into SkillSwap.");
     navigate('/dashboard');
   };
 
   const handleQuickDemo = (userId) => {
     switchUser(userId);
     const user = users.find(u => u.id === userId);
-    showToast(`Logged in as demo persona: ${user.name}`);
+    if (user) {
+      showToast(`Logged in as demo persona: ${user.name}`);
+    }
     navigate('/dashboard');
   };
 
