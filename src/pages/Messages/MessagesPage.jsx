@@ -140,6 +140,7 @@ export const MessagesPage = () => {
           <form onSubmit={handleSend} className="p-4 bg-white border-t-2 border-charcoal-900 flex items-center gap-2">
             <button
               type="button"
+              aria-label="Attach code snippet or file"
               className="p-2 border border-charcoal-900 bg-cream-100 hover:bg-cream-200 transition-colors"
               title="Attach Code Snippet / File"
             >

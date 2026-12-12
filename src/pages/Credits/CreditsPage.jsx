@@ -135,10 +135,12 @@ export const CreditsPage = () => {
           </div>
 
           {/* Filter Pills */}
-          <div className="flex items-center gap-1 font-mono text-xs">
+          <div className="flex items-center gap-1 font-mono text-xs" role="group" aria-label="Filter transactions">
             {['all', 'earned', 'spent'].map(type => (
               <button
                 key={type}
+                type="button"
+                aria-pressed={filterType === type}
                 onClick={() => setFilterType(type)}
                 className={`px-2.5 py-1 border font-bold capitalize ${
                   filterType === type
