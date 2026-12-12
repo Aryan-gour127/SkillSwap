@@ -85,10 +85,12 @@ graph TB
 | `addWantedSkill` / `removeWantedSkill` | Updates `currentUser.skillsWanted` and recalculates `rankedMatches` |
 | `proposeExchange(proposalData)` | Prepends a `"Requested"` exchange, adds a notification, and posts a chat message |
 | `acceptExchange(exchangeId)` | Transitions an exchange to `"Scheduled"` |
-| `completeExchange(exchangeId, rating, review)` | Marks `"Completed"`, awards `+10` credits, increments `teachingHours` & `completedExchanges`, updates weighted `reputation`, appends a ledger transaction & notification, and triggers confetti |
+| `completeExchange(exchangeId, rating, review)` | Marks `"Completed"`, awards `+10` credits, increments `teachingHours` & `completedExchanges`, updates weighted `reputation` via `computeWeightedReputation()`, appends a ledger transaction & notification, and triggers confetti |
+| `addCommunity(circleData)` | Prepends a new Skill Circle to `communities` (`skillswap_communities`) and displays a toast |
+| `addService(serviceData)` | Publishes a new paid student gig to `services` (`skillswap_services`), triggers confetti, and displays a toast |
 | `sendMessage(partnerId, text)` | Appends user message and simulates a peer reply after `1500ms` |
 | `switchUser(userId)` | Switches active demo persona |
-| `resetDemoState()` | Clears `localStorage` and restores initial seed data |
+| `resetDemoState()` | Clears `localStorage` and restores initial seed data including `INITIAL_CHAT_THREADS` |
 
 ---
 
@@ -102,9 +104,10 @@ graph TB
 | `skillswap_users` | `users` (initial hydration) |
 | `skillswap_exchanges` | `exchanges` |
 | `skillswap_transactions` | `transactions` |
-| `skillswap_communities` | `communities` (initial hydration) |
-| `skillswap_services` | `services` (initial hydration) |
+| `skillswap_communities` | `communities` |
+| `skillswap_services` | `services` |
 | `skillswap_notifications` | `notifications` |
+| `skillswap_notes_<exchangeId>` | Per-exchange scratchpad notes (`ExchangeDetailPage`) |
 
 Use `resetDemoState()` from the navbar profile menu, `/settings`, or `/admin` to wipe `localStorage` and return to the initial seeded demo state.
 

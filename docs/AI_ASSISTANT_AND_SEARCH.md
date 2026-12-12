@@ -6,21 +6,22 @@ SkillSwap provides two globally mounted discovery assistants inside [`AppLayout`
 
 ## 1. Floating SkillSwap AI Advisor (`src/components/ai/AIAssistantModal.jsx`)
 
-Controlled by `isAIAssistantOpen` and `setIsAIAssistantOpen` in `AppContext`:
+Controlled by `isAIAssistantOpen` and `setIsAIAssistantOpen` in `AppContext`, and backed by [`src/services/aiAdvisorService.js`](../src/services/aiAdvisorService.js):
 
 - **Floating Trigger**: Renders a fixed bottom-right button (`Ask SkillSwap AI · PRO`) when closed (`bottom-20 lg:bottom-6 right-6`), positioned above [`MobileNav`](../src/components/navigation/MobileNav.jsx) on small screens.
-- **Quick Prompt Chips**:
+- **Dialog Accessibility**: Uses `role="dialog"`, `aria-modal="true"`, `aria-label="SkillSwap AI Advisor"`, and closes on `Escape`.
+- **Quick Prompt Chips (`AI_ADVISOR_PROMPTS`)**:
   - `"Who can teach me Blender & 3D art?"`
   - `"What should I learn to become a creative frontend dev?"`
   - `"How can I boost my Skill Passport reputation?"`
   - `"Find people who can help me build a game."`
-- **Intent & Response Routing (`handleSend`)**:
-  After a `900ms` simulated thinking delay, responses adapt to the query keywords:
-  1. **`blender` / `3d`**: Recommends **Aarav Sharma (DTU)** (Python & FastAPI ↔ Blender/Three.js) and **Kabir Verma (IIT Bombay)** (SolidWorks & 3D Prototyping).
+- **Intent & Response Routing (`generateAIAdvisorReply`)**:
+  After a `900ms` simulated thinking delay, responses adapt to the query keywords and active user profile:
+  1. **`blender` / `3d`**: Dynamically matches Blender/CAD mentors from `users` (e.g., **Aarav Sharma** and **Kabir Verma**).
   2. **`frontend` / `roadmap`**: Suggests a 4-step 2026 Creative Frontend roadmap (React 19, WebGL Shaders with Aarav, Figma Token Architectures with Riya Sen, and Framer Motion).
-  3. **`passport` / `reputation`**: Summarizes current passport metrics (`4.8/5.0`, `38 teaching hours`) and concrete steps toward Mentor Level 5.
-  4. **`game`**: Pairs the user's **Godot Engine** skill with **Dev Patel** (cinematics), **Aarav Sharma** (Blender), and **Rohan Gupta** (Ableton sound design).
-  5. **Default fallback**: Recommends proposing a swap with Aarav Sharma or accepting pending requests.
+  3. **`passport` / `reputation`**: Summarizes `currentUser.reputation` and `currentUser.teachingHours` with concrete steps toward Mentor Level 5.
+  4. **`game`**: Pairs game development goals with **Dev Patel** (cinematics), **Aarav Sharma** (Blender), and **Rohan Gupta** (Ableton sound design).
+  5. **Default fallback**: Personalizes recommendations using `currentUser.name`, `currentUser.college`, and `currentUser.skillsWanted`.
 
 ---
 
