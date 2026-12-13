@@ -26,6 +26,7 @@ Configures `tailwindcss` and `autoprefixer` plugins in ES module syntax.
 - Enables `@vitejs/plugin-react`.
 - Defines `@` alias resolving to `./src`.
 - Starts local development server on port `3000` with `open: true`.
+- Configures `build.rollupOptions.output.manualChunks` to split `charts-vendor`, `motion-vendor`, `icons-vendor`, and `react-vendor`.
 
 ---
 

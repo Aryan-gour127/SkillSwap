@@ -4,6 +4,14 @@ All notable changes and documentation milestones for **SkillSwap** are recorded 
 
 ---
 
+## [1.7.0] — Vendor Bundle Splitting & Build Docs
+
+### Improved
+- Configured `build.rollupOptions.output.manualChunks` in `vite.config.js` to split `charts-vendor`, `motion-vendor`, `icons-vendor`, and `react-vendor`
+- Updated `docs/ACCESSIBILITY_AND_PERFORMANCE.md` and `docs/ENVIRONMENT_AND_CONFIG.md` with vendor chunking details
+
+---
+
 ## [1.6.0] — Pure Services, Persistence, ErrorBoundary & Test Expansion
 
 ### Added

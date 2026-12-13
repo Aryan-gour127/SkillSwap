@@ -24,6 +24,5 @@ Documentation of keyboard interactions, contrast choices, render optimizations, 
 
 - **Memoized Marketplace Filtering**: [`DiscoverPage`](../src/pages/Discover/DiscoverPage.jsx) wraps peer filtering in `useMemo([users, currentUser, searchQuery, selectedCategory, minRating, collegeFilter])` to prevent unnecessary filter passes on unrelated renders.
 - **CSS & Print Efficiency**: `@media print` rules in [`src/index.css`](../src/index.css) hide non-printable chrome natively in CSS rather than maintaining duplicate React render trees.
-- **Bundle Splitting Opportunity (`src/App.jsx`, `vite.config.js`)**:
-  - Currently `src/App.jsx` statically imports all page components and `recharts`.
-  - For further chunk size reduction below Vite's `500 kB` warning threshold, convert heavy routes (`CollegeAdminPage`, `CreditsPage`, `PassportPage`, `LandingPage`) to `React.lazy()` + `<Suspense>` or configure `build.rollupOptions.output.manualChunks` in `vite.config.js`.
+- **Vendor Bundle Splitting (`vite.config.js`)**: `build.rollupOptions.output.manualChunks` separates third-party dependencies into `charts-vendor` (`recharts`, `d3-*`, `victory-vendor`), `motion-vendor` (`framer-motion`), `icons-vendor` (`lucide-react`), and `react-vendor` (`react`, `react-dom`, `react-router*`) for better long-term browser caching.
+- **Future Route Splitting (`src/App.jsx`)**: Heavy pages (`CollegeAdminPage`, `CreditsPage`, `PassportPage`, `LandingPage`) can be converted to `React.lazy()` + `<Suspense>` to defer initial route JS execution.
