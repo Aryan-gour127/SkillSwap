@@ -5,6 +5,7 @@ import { useApp } from '../../context/AppContext';
 import { Button } from '../../components/common/Button';
 import { CompleteExchangeModal } from '../../components/exchange/CompleteExchangeModal';
 import { Starburst, ComicBadge } from '../../components/common/GraphicAccents';
+import { downloadTextFile } from '../../utils/exporters';
 
 const DEFAULT_SESSION_NOTES = `# Session Notes & Code Snippets\n\n1. Project Architecture overview.\n2. Key API endpoints configured in FastAPI.\n3. Shader nodes setup in Blender (Diffuse + Roughness map).\n4. Next Step: Export GLTF with embedded animations.`;
 
@@ -27,15 +28,7 @@ export const ExchangeDetailPage = () => {
   }, [notesStorageKey, notes]);
 
   const handleExportMarkdown = () => {
-    const blob = new Blob([notes], { type: 'text/markdown;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `skillswap-notes-${exchange.id}.md`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    downloadTextFile(`skillswap-notes-${exchange.id}.md`, notes, 'text/markdown;charset=utf-8');
     showToast("Notes exported as Markdown file!");
   };
 
