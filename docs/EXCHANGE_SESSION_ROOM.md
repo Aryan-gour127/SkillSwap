@@ -28,4 +28,4 @@ Detailed walkthrough of [`ExchangeListPage.jsx`](../src/pages/Exchanges/Exchange
 
 ### Specs & Collaborative Scratchpad
 - **Left Panel (`lg:col-span-5`)**: Displays exchange model (`exchange.type`), `duration`, `scheduledDate`, `+10 Skill Credits` reward, `You Teach` vs `You Learn` skill cards, and an `Open Chat Thread` link to `/messages`.
-- **Right Panel (`lg:col-span-7`)**: Editable `Shared Session Scratchpad` textarea auto-saved to `localStorage` under `skillswap_notes_<exchange.id>` and an `Export Notes to Markdown` button (`handleExportMarkdown`) that downloads `skillswap-notes-<exchange.id>.md`.
+- **Right Panel (`lg:col-span-7`)**: Editable `Shared Session Scratchpad` textarea auto-saved to `localStorage` under `skillswap_notes_<exchange.id>` and an `Export Notes to Markdown` button (`handleExportMarkdown`) using [`downloadTextFile`](../src/utils/exporters.js) to download `skillswap-notes-<exchange.id>.md`.

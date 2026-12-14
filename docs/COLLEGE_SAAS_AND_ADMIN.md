@@ -28,7 +28,7 @@ Rendered using Recharts `<BarChart>` (`demandSupplyData`):
 | **CAD SolidWorks** | `220` | `82` | Deficit |
 
 ### Departmental Activity Breakdown
-Tracks cross-departmental exchange velocity (`Computer Science: 540`, `Mechanical / CAD: 320`, `Design / Media: 290`, `Commerce / Econ: 230`) alongside an AI Institutional Recommendation banner and an `Export Report` action for accreditation reporting.
+Tracks cross-departmental exchange velocity (`Computer Science: 540`, `Mechanical / CAD: 320`, `Design / Media: 290`, `Commerce / Econ: 230`) alongside an AI Institutional Recommendation banner and an `Export Report` button that generates and downloads `skillswap-campus-report-<semester>.csv` via [`buildCampusReportCSV`](../src/utils/exporters.js) and [`downloadTextFile`](../src/utils/exporters.js).
 
 ---
 
