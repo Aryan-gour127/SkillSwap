@@ -5,10 +5,11 @@ import { useApp } from '../../context/AppContext';
 import { Button } from '../../components/common/Button';
 import { Starburst, ComicBadge } from '../../components/common/GraphicAccents';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts';
+import { buildCampusReportCSV, downloadTextFile } from '../../utils/exporters';
 
 export const CollegeAdminPage = () => {
   const { currentUser, showToast } = useApp();
-  const [selectedSemester, setSelectedSemester] = useState('Fall 2026');
+  const [selectedSemester, setSelectedSemester] = useState('Fall 2026 Semester');
 
   const demandSupplyData = [
     { skill: 'Python', demand: 480, supply: 210, gap: 'High Deficit' },
@@ -27,7 +28,10 @@ export const CollegeAdminPage = () => {
   ];
 
   const handleExportReport = () => {
-    showToast("Campus Accreditation & Skill Gap Report exported to PDF!");
+    const csv = buildCampusReportCSV(demandSupplyData, currentUser.college, selectedSemester);
+    const slug = selectedSemester.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    downloadTextFile(`skillswap-campus-report-${slug}.csv`, csv, 'text/csv;charset=utf-8');
+    showToast(`Campus Skill Gap Report (${selectedSemester}) exported as CSV!`);
   };
 
   return (
@@ -58,13 +62,14 @@ export const CollegeAdminPage = () => {
 
           <div className="flex items-center gap-3">
             <select
+              aria-label="Select academic semester"
               value={selectedSemester}
               onChange={(e) => setSelectedSemester(e.target.value)}
               className="px-3 py-2 bg-cream-100 border-2 border-charcoal-900 font-mono text-xs font-bold outline-none"
             >
-              <option>Fall 2026 Semester</option>
-              <option>Spring 2026 Semester</option>
-              <option>Annual 2025-2026</option>
+              <option value="Fall 2026 Semester">Fall 2026 Semester</option>
+              <option value="Spring 2026 Semester">Spring 2026 Semester</option>
+              <option value="Annual 2025-2026">Annual 2025-2026</option>
             </select>
             <Button variant="primary" size="md" onClick={handleExportReport} icon={Download}>
               Export Report 📊
