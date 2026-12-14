@@ -4,6 +4,7 @@ import { Coins, ArrowUpRight, ArrowDownLeft, Sparkles, TrendingUp, Filter, Plus,
 import { useApp } from '../../context/AppContext';
 import { Button } from '../../components/common/Button';
 import { Modal } from '../../components/common/Modal';
+import { EmptyState } from '../../components/common/StateViews';
 import { Starburst, ComicBadge } from '../../components/common/GraphicAccents';
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 
@@ -154,30 +155,40 @@ export const CreditsPage = () => {
           </div>
         </div>
 
-        <div className="divide-y divide-cream-300">
-          {filteredTransactions.map((tx) => (
-            <div key={tx.id} className="py-3.5 flex items-center justify-between gap-4 font-mono text-xs">
-              <div className="flex items-center gap-3">
-                <div className={`w-8 h-8 rounded-full border border-charcoal-900 flex items-center justify-center font-bold ${
-                  tx.type === 'earned' ? 'bg-emerald-100 text-emerald-800' : 'bg-coral-100 text-coral-800'
-                }`}>
-                  {tx.type === 'earned' ? <ArrowDownLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+        {filteredTransactions.length === 0 ? (
+          <EmptyState
+            icon={Coins}
+            title="No transactions in this filter yet."
+            description="Complete a teaching or learning session to populate your ledger."
+            actionLabel="View All Activity"
+            onAction={() => setFilterType('all')}
+          />
+        ) : (
+          <div className="divide-y divide-cream-300">
+            {filteredTransactions.map((tx) => (
+              <div key={tx.id} className="py-3.5 flex items-center justify-between gap-4 font-mono text-xs">
+                <div className="flex items-center gap-3">
+                  <div className={`w-8 h-8 rounded-full border border-charcoal-900 flex items-center justify-center font-bold ${
+                    tx.type === 'earned' ? 'bg-emerald-100 text-emerald-800' : 'bg-coral-100 text-coral-800'
+                  }`}>
+                    {tx.type === 'earned' ? <ArrowDownLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+                  </div>
+                  <div>
+                    <h4 className="font-display font-bold text-sm text-charcoal-900">{tx.title}</h4>
+                    <p className="text-[11px] text-charcoal-500">{tx.date} · {tx.category}</p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-display font-bold text-sm text-charcoal-900">{tx.title}</h4>
-                  <p className="text-[11px] text-charcoal-500">{tx.date} · {tx.category}</p>
-                </div>
-              </div>
 
-              <div className="text-right">
-                <div className={`font-black text-base ${tx.type === 'earned' ? 'text-emerald-700' : 'text-coral-600'}`}>
-                  {tx.type === 'earned' ? `+${tx.amount}` : `-${tx.amount}`} CR
+                <div className="text-right">
+                  <div className={`font-black text-base ${tx.type === 'earned' ? 'text-emerald-700' : 'text-coral-600'}`}>
+                    {tx.type === 'earned' ? `+${tx.amount}` : `-${tx.amount}`} CR
+                  </div>
+                  <div className="text-[10px] text-charcoal-500">Bal: {tx.balanceAfter} CR</div>
                 </div>
-                <div className="text-[10px] text-charcoal-500">Bal: {tx.balanceAfter} CR</div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Earn Credits Modal */}

@@ -5,6 +5,7 @@ import { useApp } from '../../context/AppContext';
 import { Button } from '../../components/common/Button';
 import { Modal } from '../../components/common/Modal';
 import { Starburst, ComicBadge } from '../../components/common/GraphicAccents';
+import { formatCurrencyINR } from '../../utils/formatters';
 
 export const ServiceDetailPage = () => {
   const { id } = useParams();
@@ -43,7 +44,7 @@ export const ServiceDetailPage = () => {
           </div>
 
           <div className="text-right font-mono">
-            <div className="text-3xl font-black text-coral-600">₹{service.price}</div>
+            <div className="text-3xl font-black text-coral-600">{formatCurrencyINR(service.price)}</div>
             <div className="text-xs text-charcoal-500">Delivery: {service.deliveryTime}</div>
           </div>
         </div>
@@ -72,7 +73,7 @@ export const ServiceDetailPage = () => {
           </div>
 
           <Button variant="primary" size="lg" onClick={() => setOrderModalOpen(true)}>
-            Order Service (₹{service.price}) ⚡
+            Order Service ({formatCurrencyINR(service.price)}) ⚡
           </Button>
         </div>
       </div>
@@ -90,7 +91,7 @@ export const ServiceDetailPage = () => {
               <h4 className="font-display font-bold text-sm text-charcoal-900">{service.title}</h4>
               <div className="flex justify-between items-center font-mono text-xs text-charcoal-700">
                 <span>Delivery: {service.deliveryTime}</span>
-                <span className="font-black text-lg text-coral-600">₹{service.price}</span>
+                <span className="font-black text-lg text-coral-600">{formatCurrencyINR(service.price)}</span>
               </div>
             </div>
 
@@ -103,7 +104,7 @@ export const ServiceDetailPage = () => {
                 Cancel
               </Button>
               <Button variant="primary" size="md" onClick={handleConfirmOrder}>
-                Authorize Payment (₹{service.price}) 🎉
+                Authorize Payment ({formatCurrencyINR(service.price)}) 🎉
               </Button>
             </div>
           </div>
