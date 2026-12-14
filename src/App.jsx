@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AppProvider, useApp } from './context/AppContext';
 
@@ -22,19 +22,30 @@ import { DiscoverPage } from './pages/Discover/DiscoverPage';
 import { MatchesPage } from './pages/Matches/MatchesPage';
 import { ExchangeListPage } from './pages/Exchanges/ExchangeListPage';
 import { ExchangeDetailPage } from './pages/Exchanges/ExchangeDetailPage';
-import { CreditsPage } from './pages/Credits/CreditsPage';
 import { MessagesPage } from './pages/Messages/MessagesPage';
 import { ProfilePage } from './pages/Profile/ProfilePage';
-import { PassportPage } from './pages/SkillPassport/PassportPage';
 import { CommunityListPage } from './pages/Community/CommunityListPage';
 import { CommunityDetailPage } from './pages/Community/CommunityDetailPage';
 import { ServicesListPage } from './pages/Services/ServicesListPage';
 import { ServiceDetailPage } from './pages/Services/ServiceDetailPage';
 import { CreateServicePage } from './pages/Services/CreateServicePage';
-import { CollegeAdminPage } from './pages/College/CollegeAdminPage';
-import { AdminDashboardPage } from './pages/Admin/AdminDashboardPage';
 import { SettingsPage } from './pages/Settings/SettingsPage';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
+
+const CreditsPage = lazy(() => import('./pages/Credits/CreditsPage').then(m => ({ default: m.CreditsPage })));
+const PassportPage = lazy(() => import('./pages/SkillPassport/PassportPage').then(m => ({ default: m.PassportPage })));
+const CollegeAdminPage = lazy(() => import('./pages/College/CollegeAdminPage').then(m => ({ default: m.CollegeAdminPage })));
+const AdminDashboardPage = lazy(() => import('./pages/Admin/AdminDashboardPage').then(m => ({ default: m.AdminDashboardPage })));
+
+function RouteLoadingFallback() {
+  return (
+    <div className="max-w-4xl mx-auto px-4 py-16 text-center font-mono text-xs text-charcoal-700">
+      <div className="inline-block px-4 py-2 bg-white border-2 border-charcoal-900 shadow-editorial-sm font-bold">
+        Loading workspace view...
+      </div>
+    </div>
+  );
+}
 
 function AppLayout({ children }) {
   const location = useLocation();
@@ -67,7 +78,8 @@ export function App() {
       <BrowserRouter>
         <AppLayout>
           <ErrorBoundary>
-            <Routes>
+            <Suspense fallback={<RouteLoadingFallback />}>
+              <Routes>
             {/* Public / Auth */}
             <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<LoginPage />} />
@@ -96,7 +108,8 @@ export function App() {
 
             {/* Fallback */}
             <Route path="*" element={<DashboardPage />} />
-            </Routes>
+              </Routes>
+            </Suspense>
           </ErrorBoundary>
         </AppLayout>
       </BrowserRouter>
