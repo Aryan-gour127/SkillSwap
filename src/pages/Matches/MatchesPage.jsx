@@ -3,7 +3,7 @@ import { Sparkles, ArrowRightLeft, Sliders, ShieldCheck, Zap, Info, Filter } fro
 import { useApp } from '../../context/AppContext';
 import { MatchCard } from '../../components/cards/MatchCard';
 import { Starburst, ComicBadge } from '../../components/common/GraphicAccents';
-import { Button } from '../../components/common/Button';
+import { EmptyState } from '../../components/common/StateViews';
 
 export const MatchesPage = () => {
   const { rankedMatches, currentUser } = useApp();
@@ -71,9 +71,11 @@ export const MatchesPage = () => {
 
       {/* Filter Options */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b-2 border-charcoal-900 pb-4 font-mono text-xs">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter AI matches">
           <span className="font-bold text-charcoal-700">Filter By:</span>
           <button
+            type="button"
+            aria-pressed={filterType === 'all'}
             onClick={() => setFilterType('all')}
             className={`px-3 py-1.5 border-2 font-bold transition-all ${
               filterType === 'all'
@@ -84,6 +86,8 @@ export const MatchesPage = () => {
             All Matches ({rankedMatches.length})
           </button>
           <button
+            type="button"
+            aria-pressed={filterType === 'two-way'}
             onClick={() => setFilterType('two-way')}
             className={`px-3 py-1.5 border-2 font-bold transition-all ${
               filterType === 'two-way'
@@ -94,6 +98,8 @@ export const MatchesPage = () => {
             ↔ Perfect 2-Way Swaps
           </button>
           <button
+            type="button"
+            aria-pressed={filterType === 'high-score'}
             onClick={() => setFilterType('high-score')}
             className={`px-3 py-1.5 border-2 font-bold transition-all ${
               filterType === 'high-score'
@@ -111,11 +117,21 @@ export const MatchesPage = () => {
       </div>
 
       {/* Matches List */}
-      <div className="space-y-6">
-        {filteredMatches.map((match) => (
-          <MatchCard key={match.user.id} match={match} />
-        ))}
-      </div>
+      {filteredMatches.length === 0 ? (
+        <EmptyState
+          icon={Sparkles}
+          title="No matches fit this filter yet."
+          description="Try viewing all AI matches or adding more skills to your teaching/learning profile."
+          actionLabel="Show All Matches"
+          onAction={() => setFilterType('all')}
+        />
+      ) : (
+        <div className="space-y-6">
+          {filteredMatches.map((match) => (
+            <MatchCard key={match.user.id} match={match} />
+          ))}
+        </div>
+      )}
     </div>
   );
 };
