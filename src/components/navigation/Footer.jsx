@@ -1,9 +1,23 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SkillSwapLogo, Starburst, Squiggle, ComicBadge } from '../common/GraphicAccents';
-import { ArrowUpRight, Heart, Globe, MessageSquare } from 'lucide-react';
+import { Heart } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
 
 export const Footer = () => {
+  const { showToast } = useApp();
+  const [dispatchEmail, setDispatchEmail] = useState('');
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (!dispatchEmail.trim()) {
+      showToast('Enter your college email to subscribe.', 'info');
+      return;
+    }
+    showToast(`Subscribed ${dispatchEmail.trim()} to SkillSwap Campus Dispatch!`);
+    setDispatchEmail('');
+  };
+
   return (
     <footer className="bg-cream-200 border-t-2 border-charcoal-900 text-charcoal-900 pt-12 pb-24 lg:pb-12 relative overflow-hidden select-none">
       {/* Decorative vector background icons */}
@@ -61,20 +75,22 @@ export const Footer = () => {
               <p className="text-xs text-charcoal-600 mt-1 font-sans">
                 Get weekly updates on trending skills, high-demand swaps, and campus hackathons.
               </p>
-              <div className="mt-3 flex gap-1">
+              <form onSubmit={handleSubscribe} className="mt-3 flex gap-1">
                 <input
                   type="email"
+                  aria-label="College email for Campus Skill Dispatch"
+                  value={dispatchEmail}
+                  onChange={(e) => setDispatchEmail(e.target.value)}
                   placeholder="college@edu.in"
                   className="w-full px-2 py-1 text-xs border border-charcoal-900 font-mono outline-none focus:bg-cream-50"
                 />
                 <button
-                  type="button"
-                  onClick={() => alert("Subscribed to SkillSwap Campus Dispatch!")}
+                  type="submit"
                   className="px-3 py-1 bg-coral-500 text-white font-mono text-xs font-bold border border-charcoal-900 hover:bg-coral-600"
                 >
                   Join
                 </button>
-              </div>
+              </form>
             </div>
           </div>
         </div>
