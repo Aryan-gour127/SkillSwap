@@ -4,6 +4,21 @@ All notable changes and documentation milestones for **SkillSwap** are recorded 
 
 ---
 
+## [1.8.0] — Route Code-Splitting, Exporters, CSV Reports & UX Polish
+
+### Added
+- `src/utils/exporters.js` (`buildCampusReportCSV`, `downloadTextFile`) with unit tests in `tests/exporters.test.js`
+- Real CSV accreditation report export in `CollegeAdminPage.jsx`
+- `EmptyState` fallbacks in `MatchesPage.jsx` and `CreditsPage.jsx`
+
+### Improved & Fixed
+- Lazy-loaded `CreditsPage`, `PassportPage`, `CollegeAdminPage`, and `AdminDashboardPage` with `<Suspense>` in `App.jsx`
+- Replaced `window.alert` in `Footer.jsx` newsletter signup with controlled form validation and `showToast`
+- Aligned `selectedSemester` state with `<option>` values in `CollegeAdminPage.jsx`
+- Applied `formatCurrencyINR` consistently in `ServiceDetailPage.jsx` and `aria-pressed` filter controls in `MatchesPage.jsx`
+
+---
+
 ## [1.7.0] — Vendor Bundle Splitting & Build Docs
 
 ### Improved
