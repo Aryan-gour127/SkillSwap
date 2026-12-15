@@ -58,6 +58,10 @@ export function AppProvider({ children }) {
     readStorageJson('skillswap_notifications', INITIAL_NOTIFICATIONS)
   );
 
+  const [joinedCircles, setJoinedCircles] = useState(() =>
+    readStorageJson('skillswap_joined_circles', [])
+  );
+
   // Global UI states
   const [isAIAssistantOpen, setIsAIAssistantOpen] = useState(false);
   const [globalSearchOpen, setGlobalSearchOpen] = useState(false);
@@ -90,6 +94,10 @@ export function AppProvider({ children }) {
   useEffect(() => {
     writeStorageJson('skillswap_notifications', notifications);
   }, [notifications]);
+
+  useEffect(() => {
+    writeStorageJson('skillswap_joined_circles', joinedCircles);
+  }, [joinedCircles]);
 
   const toastTimeoutRef = useRef(null);
 
@@ -313,8 +321,24 @@ export function AppProvider({ children }) {
       studyJamsCount: 1
     };
     setCommunities(prev => [newCircle, ...prev]);
+    setJoinedCircles(prev => [...prev, newCircle.id]);
     showToast(`Circle "${name}" created! Campus peers have been notified.`);
     return newCircle;
+  };
+
+  // Toggle Skill Circle membership
+  const toggleJoinCommunity = (communityId) => {
+    const circle = communities.find(c => c.id === communityId);
+    const isJoined = joinedCircles.includes(communityId);
+    setJoinedCircles(prev =>
+      isJoined ? prev.filter(id => id !== communityId) : [...prev, communityId]
+    );
+    showToast(
+      !isJoined
+        ? `Joined ${circle?.name || 'Skill Circle'}! Welcome to the circle.`
+        : `Left ${circle?.name || 'Skill Circle'}.`,
+      !isJoined ? 'success' : 'info'
+    );
   };
 
   // Publish new Paid Student Service
@@ -410,6 +434,7 @@ export function AppProvider({ children }) {
     setCommunities(INITIAL_COMMUNITIES);
     setServices(INITIAL_SERVICES);
     setNotifications(INITIAL_NOTIFICATIONS);
+    setJoinedCircles([]);
     setChatThreads(INITIAL_CHAT_THREADS);
     showToast("Demo state reset to initial default.");
   };
@@ -426,6 +451,7 @@ export function AppProvider({ children }) {
         exchanges,
         transactions,
         communities,
+        joinedCircles,
         services,
         notifications,
         rankedMatches,
@@ -446,6 +472,7 @@ export function AppProvider({ children }) {
         acceptExchange,
         completeExchange,
         addCommunity,
+        toggleJoinCommunity,
         addService,
         sendMessage,
         markNotificationAsRead,
