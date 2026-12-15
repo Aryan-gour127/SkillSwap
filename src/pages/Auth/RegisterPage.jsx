@@ -25,9 +25,15 @@ export const RegisterPage = () => {
 
   const handleRegister = (e) => {
     e.preventDefault();
+    const generatedUsername = formData.name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '')
+      .slice(0, 20);
+
     setCurrentUser(prev => ({
       ...prev,
       name: formData.name,
+      username: generatedUsername || prev.username,
       college: formData.college,
       department: formData.department,
       year: formData.year,

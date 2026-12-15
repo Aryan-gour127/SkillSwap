@@ -4,6 +4,25 @@ import { Sparkles, ArrowRight, ArrowLeft, Check, BookOpen, Clock, Award, ShieldC
 import { Button } from '../../components/common/Button';
 import { SkillSwapLogo, Starburst, ComicBadge } from '../../components/common/GraphicAccents';
 import { useApp } from '../../context/AppContext';
+import { SKILL_TAXONOMY } from '../../data/seedData';
+
+const SKILL_CATEGORY_FALLBACKS = {
+  Figma: 'Design',
+  Photoshop: 'Design',
+  '3D Modelling': 'Creative',
+  Photography: 'Creative',
+  'Music Production': 'Music',
+  'Prompt Engineering': 'Technology'
+};
+
+function resolveSkillCategory(skillName) {
+  const normalized = skillName.trim().toLowerCase();
+  const exact = SKILL_TAXONOMY.find(item => item.name.toLowerCase() === normalized);
+  if (exact) return exact.category;
+  if (SKILL_CATEGORY_FALLBACKS[skillName]) return SKILL_CATEGORY_FALLBACKS[skillName];
+  const partial = SKILL_TAXONOMY.find(item => item.name.toLowerCase().includes(normalized));
+  return partial ? partial.category : 'Technology';
+}
 
 export const OnboardingPage = () => {
   const { currentUser, setCurrentUser, showToast, triggerConfetti } = useApp();
@@ -47,7 +66,7 @@ export const OnboardingPage = () => {
       name,
       level: 'Expert',
       percentage: 80 + (i * 4) % 15,
-      category: name.includes('React') || name.includes('Python') || name.includes('Three') ? 'Technology' : 'Creative',
+      category: resolveSkillCategory(name),
       verified: true,
       endorsements: 5 + i
     }));
@@ -57,7 +76,7 @@ export const OnboardingPage = () => {
       name,
       targetLevel: 'Intermediate',
       goal: `Master core ${name} workflows and project building`,
-      category: name.includes('Blender') ? 'Creative' : 'Technology'
+      category: resolveSkillCategory(name)
     }));
 
     setCurrentUser(prev => ({
