@@ -1,16 +1,25 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ShieldCheck, Users, BookOpen, Repeat, AlertTriangle, Check, X, Sparkles, RefreshCw } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Check, X, RefreshCw, ShieldCheck } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../../components/common/Button';
-import { Starburst, ComicBadge } from '../../components/common/GraphicAccents';
+import { EmptyState } from '../../components/common/StateViews';
+import { Starburst } from '../../components/common/GraphicAccents';
+import { readStorageJson, writeStorageJson } from '../../utils/storage';
+
+const INITIAL_VERIFICATION_REQUESTS = [
+  { id: 'vr-1', name: 'Kabir Verma', college: 'IIT Bombay', skill: 'SolidWorks & CAD', proof: 'Formula Student Chassis CAD Repository', status: 'pending' },
+  { id: 'vr-2', name: 'Ananya Iyer', college: 'IIIT Hyderabad', skill: 'LangChain & RAG Agents', proof: 'ArXiv preprint & HuggingFace space link', status: 'pending' }
+];
 
 export const AdminDashboardPage = () => {
   const { users, exchanges, showToast, resetDemoState } = useApp();
-  const [verificationRequests, setVerificationRequests] = useState([
-    { id: 'vr-1', name: 'Kabir Verma', college: 'IIT Bombay', skill: 'SolidWorks & CAD', proof: 'Formula Student Chassis CAD Repository', status: 'pending' },
-    { id: 'vr-2', name: 'Ananya Iyer', college: 'IIIT Hyderabad', skill: 'LangChain & RAG Agents', proof: 'ArXiv preprint & HuggingFace space link', status: 'pending' }
-  ]);
+  const [verificationRequests, setVerificationRequests] = useState(() =>
+    readStorageJson('skillswap_admin_requests', INITIAL_VERIFICATION_REQUESTS)
+  );
+
+  useEffect(() => {
+    writeStorageJson('skillswap_admin_requests', verificationRequests);
+  }, [verificationRequests]);
 
   const handleApprove = (id) => {
     setVerificationRequests(prev => prev.filter(r => r.id !== id));
@@ -20,6 +29,11 @@ export const AdminDashboardPage = () => {
   const handleReject = (id) => {
     setVerificationRequests(prev => prev.filter(r => r.id !== id));
     showToast("Verification request rejected.", "info");
+  };
+
+  const handleResetAll = () => {
+    resetDemoState();
+    setVerificationRequests(INITIAL_VERIFICATION_REQUESTS);
   };
 
   return (
@@ -33,7 +47,7 @@ export const AdminDashboardPage = () => {
               PLATFORM ROOT ADMIN
             </span>
             <span className="font-mono text-xs text-cream-300">
-              SkillSwap Network Node #1
+              {users.length} Peers · {exchanges.length} Active Records
             </span>
           </div>
 
@@ -47,7 +61,7 @@ export const AdminDashboardPage = () => {
         </div>
 
         <div className="flex items-center gap-3">
-          <Button variant="secondary" size="md" onClick={resetDemoState} icon={RefreshCw}>
+          <Button variant="secondary" size="md" onClick={handleResetAll} icon={RefreshCw}>
             Reset Demo DB
           </Button>
         </div>
@@ -66,9 +80,13 @@ export const AdminDashboardPage = () => {
         </div>
 
         {verificationRequests.length === 0 ? (
-          <div className="p-8 text-center font-mono text-xs text-charcoal-500 bg-cream-50 border border-charcoal-300">
-            All verification requests processed.
-          </div>
+          <EmptyState
+            icon={ShieldCheck}
+            title="All verification requests processed."
+            description="Every pending Skill Passport submission has been reviewed."
+            actionLabel="Restore Sample Queue"
+            onAction={() => setVerificationRequests(INITIAL_VERIFICATION_REQUESTS)}
+          />
         ) : (
           <div className="space-y-3 font-mono text-xs">
             {verificationRequests.map((req) => (
