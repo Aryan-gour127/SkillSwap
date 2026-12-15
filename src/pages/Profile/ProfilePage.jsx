@@ -9,7 +9,7 @@ import { NewExchangeModal } from '../../components/exchange/NewExchangeModal';
 
 export const ProfilePage = () => {
   const { username } = useParams();
-  const { users, currentUser } = useApp();
+  const { users, currentUser, exchanges } = useApp();
   const [activeTab, setActiveTab] = useState('skills'); // skills | exchanges | reviews | projects
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -196,35 +196,53 @@ export const ProfilePage = () => {
       )}
 
       {/* Tab 2: Reviews */}
-      {activeTab === 'reviews' && (
-        <div className="border-3 border-charcoal-900 bg-white p-6 shadow-editorial space-y-4">
-          <h3 className="font-display font-black text-xl text-charcoal-900 border-b-2 border-charcoal-900 pb-3">
-            Peer Reviews & Endorsements ({profileUser.completedExchanges})
-          </h3>
+      {activeTab === 'reviews' && (() => {
+        const seededTestimonials = [
+          { author: "Dev Patel", college: "St. Xavier's", rating: 5, date: "4 days ago", text: "Aryan explained Godot tilemaps and physics collisions with extreme clarity! Built my first mini game level in under an hour." },
+          { author: "Riya Sen", college: "NID Ahmedabad", rating: 5, date: "1 week ago", text: "Super structured session on React 19 hooks and motion orchestration. Highly recommended peer mentor!" },
+          { author: "Aarav Sharma", college: "DTU", rating: 5, date: "2 weeks ago", text: "Hands-on Python API setup. Solved CORS and JWT auth issues in 20 minutes." }
+        ];
+        const exchangeReviews = (exchanges || [])
+          .filter(ex => ex.status === 'Completed' && ex.review && (isOwnProfile || ex.partnerId === profileUser.id))
+          .map(ex => ({
+            author: ex.partnerName,
+            college: ex.partnerCollege,
+            rating: ex.ratingReceived || ex.ratingGiven || 5,
+            date: ex.scheduledDate || ex.createdAt || 'Recently',
+            text: ex.review
+          }));
+        const seenTexts = new Set(exchangeReviews.map(r => r.text.trim().toLowerCase()));
+        const combinedReviews = [
+          ...exchangeReviews,
+          ...seededTestimonials.filter(r => !seenTexts.has(r.text.trim().toLowerCase()))
+        ];
 
-          <div className="space-y-4">
-            {[
-              { author: "Dev Patel", college: "St. Xavier's", rating: 5, date: "4 days ago", text: "Aryan explained Godot tilemaps and physics collisions with extreme clarity! Built my first mini game level in under an hour." },
-              { author: "Riya Sen", college: "NID Ahmedabad", rating: 5, date: "1 week ago", text: "Super structured session on React 19 hooks and motion orchestration. Highly recommended peer mentor!" },
-              { author: "Aarav Sharma", college: "DTU", rating: 5, date: "2 weeks ago", text: "Hands-on Python API setup. Solved CORS and JWT auth issues in 20 minutes." }
-            ].map((rev, idx) => (
-              <div key={idx} className="p-4 bg-cream-50 border border-charcoal-900 space-y-2">
-                <div className="flex justify-between items-center font-mono text-xs">
-                  <div>
-                    <span className="font-bold text-charcoal-900">{rev.author}</span>
-                    <span className="text-charcoal-500"> ({rev.college})</span>
+        return (
+          <div className="border-3 border-charcoal-900 bg-white p-6 shadow-editorial space-y-4">
+            <h3 className="font-display font-black text-xl text-charcoal-900 border-b-2 border-charcoal-900 pb-3">
+              Peer Reviews & Endorsements ({Math.max(profileUser.completedExchanges, combinedReviews.length)})
+            </h3>
+
+            <div className="space-y-4">
+              {combinedReviews.map((rev, idx) => (
+                <div key={`${rev.author}-${idx}`} className="p-4 bg-cream-50 border border-charcoal-900 space-y-2">
+                  <div className="flex justify-between items-center font-mono text-xs">
+                    <div>
+                      <span className="font-bold text-charcoal-900">{rev.author}</span>
+                      <span className="text-charcoal-500"> ({rev.college})</span>
+                    </div>
+                    <span className="text-amber-500 font-bold">★ {rev.rating}.0</span>
                   </div>
-                  <span className="text-amber-500 font-bold">★ {rev.rating}.0</span>
+                  <p className="font-sans text-xs text-charcoal-700 italic">
+                    "{rev.text}"
+                  </p>
+                  <div className="text-[10px] font-mono text-charcoal-400">{rev.date} · Verified Exchange</div>
                 </div>
-                <p className="font-sans text-xs text-charcoal-700 italic">
-                  "{rev.text}"
-                </p>
-                <div className="text-[10px] font-mono text-charcoal-400">{rev.date} · Verified Exchange</div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* Tab 3: Projects */}
       {activeTab === 'projects' && (
