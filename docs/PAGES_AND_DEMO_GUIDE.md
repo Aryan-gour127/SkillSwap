@@ -26,12 +26,12 @@ This reference documents every page implemented under `src/pages/` and the pre-s
 - **Discover (`/discover`, `DiscoverPage.jsx`)**: Search across peer names, colleges, departments, and skills; filter by `ALL_SKILL_CATEGORIES` (12 categories), minimum reputation (`4.5+`, `4.8+`), and campus network (`IIT`, `DTU`, `NID`, `BITS`, `SRCC`, `Xavier`).
 - **AI Matches (`/matches`, `MatchesPage.jsx`)**: Full ranked list from `getRankedMatches` with `All`, `Perfect 2-Way Swaps`, and `85%+ High Compatibility` filters.
 - **Exchanges (`/exchanges`, `ExchangeListPage.jsx`) & Session Room (`/exchange/:id`, `ExchangeDetailPage.jsx`)**: Status tabs (`All`, `In Progress`, `Scheduled`, `Proposals`, `Completed`), new proposal modal, simulated WebRTC room, collaborative markdown scratchpad, and completion/review flow.
-- **Credits Wallet (`/credits`, `CreditsPage.jsx`)**: Balance banner, total earned/spent/escrow summary, Recharts credit velocity `<AreaChart>`, transaction log, and Earn/Spend info modals.
+- **Credits Wallet (`/credits`, `CreditsPage.jsx`)**: Balance banner, total earned/spent/escrow summary via `computeCreditStats`, Recharts credit velocity `<AreaChart>` built dynamically with `buildCreditChartData`, transaction log, and Earn/Spend info modals.
 - **Messages (`/messages`, `MessagesPage.jsx`)**: Split-pane peer thread list, embedded swap banner, and simulated peer replies after `1500ms`.
-- **Profile (`/profile/:username`, `ProfilePage.jsx`) & Passport (`/passport`, `PassportPage.jsx`)**: Public/private profile tabs (`Skills`, `Reviews`, `Projects`) and printable Digital Skill Passport.
-- **Skill Circles (`/community`, `CommunityListPage.jsx` & `/community/:id`, `CommunityDetailPage.jsx`)**: 5 pre-seeded campus circles, circle creator modal, discussion post composer (`Question`, `Project`, `Resource`, `Event`), likes, and Study Jam RSVPs.
+- **Profile (`/profile/:username`, `ProfilePage.jsx`) & Passport (`/passport`, `PassportPage.jsx`)**: Public/private profile tabs (`Skills`, `Reviews` merging completed exchange reviews with seeded testimonials, `Projects`) and printable Digital Skill Passport.
+- **Skill Circles (`/community`, `CommunityListPage.jsx` & `/community/:id`, `CommunityDetailPage.jsx`)**: 5 pre-seeded campus circles with persisted membership (`joinedCircles`), circle creator modal, discussion post composer (`Question`, `Project`, `Resource`, `Event`), likes, and Study Jam RSVPs.
 - **Services Marketplace (`/services`, `/services/:id`, `/services/create`)**: Browse student gigs priced in `₹`, filter by category, book with simulated escrow modal, or publish a new service.
-- **Settings (`/settings`, `SettingsPage.jsx`)**: Edit `name`, `location`, `bio`, toggle alerts, or reset demo state.
+- **Admin & Settings (`/admin`, `/settings`)**: `AdminDashboardPage` persists verification queue changes (`skillswap_admin_requests`) with an empty-state `Restore Sample Queue` action; `SettingsPage` syncs edits with the active `currentUser` and persists notification preferences (`skillswap_prefs`). Unknown routes render `NotFoundPage` (`*`).
 
 ---
 

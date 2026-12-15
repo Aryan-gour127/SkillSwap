@@ -57,21 +57,24 @@ graph TB
 | Core | `/services/create` | `CreateServicePage` | Seller gig publishing form |
 | Admin | `/college` | `CollegeAdminPage` | B2B university supply/demand analytics |
 | Admin | `/admin` | `AdminDashboardPage` | Verification approval queue & DB reset |
-| Settings | `/settings` | `SettingsPage` | Profile details & notification toggles |
-| Fallback | `*` | `DashboardPage` | Catch-all route fallback |
+| Settings | `/settings` | `SettingsPage` | Profile details & persisted notification toggles |
+| Fallback | `*` | `NotFoundPage` | Editorial 404 fallback with recovery navigation |
+
+Detail and analytics routes (`CreditsPage`, `PassportPage`, `CollegeAdminPage`, `AdminDashboardPage`, `NotFoundPage`, `CommunityDetailPage`, `ServiceDetailPage`, `CreateServicePage`) are code-split via `React.lazy` and wrapped in `Suspense` + `ErrorBoundary`.
 
 ---
 
 ## 3. Global State Store (`src/context/AppContext.jsx`)
 
-`AppProvider` exposes state and domain actions via the `useApp()` hook.
+`AppProvider` exposes state and domain actions via the `useApp()` hook and safely reads/writes browser state via `readStorageJson` / `writeStorageJson` (`src/utils/storage.js`).
 
 ### Core State Slices
 - `currentUser` — Active user profile (defaults to `INITIAL_CURRENT_USER`, Aryan Gour)
 - `users` — Seeded peer directory (`MOCK_USERS`)
 - `exchanges` — Active, scheduled, requested, and completed exchanges (`INITIAL_EXCHANGES`)
-- `transactions` — Skill Credit activity ledger (`INITIAL_TRANSACTIONS`)
+- `transactions` — Skill Credit activity ledger (`INITIAL_TRANSACTIONS`, analyzed via `computeCreditStats` & `buildCreditChartData` in `src/utils/creditAnalytics.js`)
 - `communities` — Skill Circles (`INITIAL_COMMUNITIES`)
+- `joinedCircles` — Array of joined Skill Circle IDs (`skillswap_joined_circles`)
 - `services` — Student paid gigs (`INITIAL_SERVICES`)
 - `notifications` — Activity alerts (`INITIAL_NOTIFICATIONS`)
 - `chatThreads` — Direct message history keyed by `partnerId`
@@ -87,6 +90,7 @@ graph TB
 | `acceptExchange(exchangeId)` | Transitions an exchange to `"Scheduled"` |
 | `completeExchange(exchangeId, rating, review)` | Marks `"Completed"`, awards `+10` credits, increments `teachingHours` & `completedExchanges`, updates weighted `reputation` via `computeWeightedReputation()`, appends a ledger transaction & notification, and triggers confetti |
 | `addCommunity(circleData)` | Prepends a new Skill Circle to `communities` (`skillswap_communities`) and displays a toast |
+| `toggleJoinCommunity(circleId)` | Toggles circle membership in `joinedCircles` (`skillswap_joined_circles`) and updates `membersCount` |
 | `addService(serviceData)` | Publishes a new paid student gig to `services` (`skillswap_services`), triggers confetti, and displays a toast |
 | `sendMessage(partnerId, text)` | Appends user message and simulates a peer reply after `1500ms` |
 | `switchUser(userId)` | Switches active demo persona |
@@ -96,7 +100,7 @@ graph TB
 
 ## 4. Browser Persistence (`localStorage`)
 
-`AppContext` hydrates and syncs key slices to `localStorage`:
+`AppContext` and feature pages safely hydrate and sync state to `localStorage` using `src/utils/storage.js`:
 
 | Key | Synced State |
 | :--- | :--- |
@@ -105,8 +109,11 @@ graph TB
 | `skillswap_exchanges` | `exchanges` |
 | `skillswap_transactions` | `transactions` |
 | `skillswap_communities` | `communities` |
+| `skillswap_joined_circles` | `joinedCircles` membership IDs |
 | `skillswap_services` | `services` |
 | `skillswap_notifications` | `notifications` |
+| `skillswap_prefs` | User notification toggle preferences (`SettingsPage`) |
+| `skillswap_admin_requests` | Verification approval queue (`AdminDashboardPage`) |
 | `skillswap_notes_<exchangeId>` | Per-exchange scratchpad notes (`ExchangeDetailPage`) |
 
 Use `resetDemoState()` from the navbar profile menu, `/settings`, or `/admin` to wipe `localStorage` and return to the initial seeded demo state.

@@ -21,7 +21,7 @@ Five circles are pre-seeded in `src/data/seedData.js`:
 ## 2. Circle Directory (`/community`)
 
 - **Search**: Filters circles in real time across `name`, `description`, and `skills` tags, with an empty-search state and `Clear Search` trigger.
-- **Join / Leave Toggle**: `CommunityCard` tracks local membership state, adjusts displayed `membersCount`, and dispatches toast feedback (`Joined <name>` / `Left <name>`).
+- **Join / Leave Toggle**: `CommunityCard` reads `joinedCircles` (`skillswap_joined_circles`) and invokes `toggleJoinCommunity(circle.id)` in `AppContext`, persisting membership across reloads, updating `membersCount`, exposing `aria-pressed`, and dispatching toast feedback (`Joined <name>` / `Left <name>`).
 - **Create New Circle Modal**: Calls `addCommunity()` in `AppContext` to persist new circles (`skillswap_communities`) with name, category (`Technology`, `Design`, `Creative`, `Engineering`, `Business`, `Career`), and mission description.
 
 ---
