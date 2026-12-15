@@ -7,6 +7,7 @@ import { Modal } from '../../components/common/Modal';
 import { EmptyState } from '../../components/common/StateViews';
 import { Starburst, ComicBadge } from '../../components/common/GraphicAccents';
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
+import { computeCreditStats, buildCreditChartData } from '../../utils/creditAnalytics';
 
 export const CreditsPage = () => {
   const { currentUser, transactions, showToast, triggerConfetti } = useApp();
@@ -14,19 +15,8 @@ export const CreditsPage = () => {
   const [earnModalOpen, setEarnModalOpen] = useState(false);
   const [spendModalOpen, setSpendModalOpen] = useState(false);
 
-  // Credit analytics calculation
-  const totalEarned = transactions.filter(t => t.type === 'earned').reduce((sum, t) => sum + t.amount, 0);
-  const totalSpent = transactions.filter(t => t.type === 'spent').reduce((sum, t) => sum + t.amount, 0);
-
-  const chartData = [
-    { date: 'Aug 01', balance: 188 },
-    { date: 'Aug 05', balance: 208 },
-    { date: 'Aug 09', balance: 238 },
-    { date: 'Aug 12', balance: 248 },
-    { date: 'Aug 14', balance: 238 },
-    { date: 'Aug 15', balance: 248 },
-    { date: 'Today', balance: currentUser.credits }
-  ];
+  const { totalEarned, totalSpent } = computeCreditStats(transactions);
+  const chartData = buildCreditChartData(transactions, currentUser.credits);
 
   const filteredTransactions = transactions.filter(t => {
     if (filterType === 'earned') return t.type === 'earned';
