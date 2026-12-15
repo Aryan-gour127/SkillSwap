@@ -1,22 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { Users, BookOpen, Calendar, MessageSquare, ArrowRight, Check } from 'lucide-react';
+import { Users, ArrowRight, Check } from 'lucide-react';
 import { Button } from '../common/Button';
 import { useApp } from '../../context/AppContext';
 
 export const CommunityCard = ({ community }) => {
-  const { showToast } = useApp();
-  const [joined, setJoined] = useState(false);
-
-  const handleToggleJoin = () => {
-    setJoined(!joined);
-    showToast(
-      !joined
-        ? `Joined ${community.name}! Welcome to the circle.`
-        : `Left ${community.name}.`,
-      !joined ? 'success' : 'info'
-    );
-  };
+  const { joinedCircles, toggleJoinCommunity } = useApp();
+  const joined = joinedCircles.includes(community.id);
 
   return (
     <div className="border-2 border-charcoal-900 bg-white shadow-editorial transition-all hover:-translate-y-1 hover:shadow-editorial-lg flex flex-col justify-between overflow-hidden">
@@ -71,7 +61,8 @@ export const CommunityCard = ({ community }) => {
             variant={joined ? 'navy' : 'primary'}
             size="sm"
             className="flex-1"
-            onClick={handleToggleJoin}
+            aria-pressed={joined}
+            onClick={() => toggleJoinCommunity(community.id)}
           >
             {joined ? (
               <>Joined <Check className="w-3 h-3 ml-1" /></>
