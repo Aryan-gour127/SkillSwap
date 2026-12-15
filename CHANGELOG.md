@@ -4,6 +4,28 @@ All notable changes and documentation milestones for **SkillSwap** are recorded 
 
 ---
 
+## [1.9.0] — Safe Persistence, Dynamic Credit Analytics, 404 Routing & Code Splitting
+
+### Added
+- `src/utils/storage.js` (`readStorageJson`, `writeStorageJson`) with unit tests in `tests/storage.test.js`
+- `src/utils/creditAnalytics.js` (`computeCreditStats`, `buildCreditChartData`) with unit tests in `tests/creditAnalytics.test.js`
+- `NotFoundPage` (`src/pages/NotFound/NotFoundPage.jsx`) wired to wildcard `*` fallback route in `App.jsx`
+- `tests/routesAndNavigation.test.js` verifying core route declarations and 404 fallback
+- Persisted `joinedCircles` (`skillswap_joined_circles`) and `toggleJoinCommunity` action in `AppContext`
+
+### Improved & Fixed
+- Migrated `AppContext.jsx` to `readStorageJson` / `writeStorageJson`
+- Dynamic credit summary metrics and chronological chart series in `CreditsPage.jsx`
+- Merged completed exchange reviews with deduplicated testimonials on `ProfilePage.jsx`
+- Synced `SettingsPage.jsx` inputs on persona switch and persisted notification preferences (`skillswap_prefs`)
+- Persisted `AdminDashboardPage.jsx` verification queue (`skillswap_admin_requests`) with `Restore Sample Queue`
+- Generated normalized `username` slug on `RegisterPage.jsx` and resolved taxonomy categories in `OnboardingPage.jsx`
+- Applied `formatCurrencyINR`, controlled brief state, and `aria-pressed` accessibility state in `ServiceCard.jsx` and `CommunityCard.jsx`
+- Lazy-loaded `CommunityDetailPage`, `ServiceDetailPage`, and `CreateServicePage` in `App.jsx`
+- Updated `docs/ARCHITECTURE.md`, `docs/COMMUNITY_CIRCLES.md`, `docs/PAGES_AND_DEMO_GUIDE.md`, and `docs/QA_CHECKLIST.md`
+
+---
+
 ## [1.8.0] — Route Code-Splitting, Exporters, CSV Reports & UX Polish
 
 ### Added
