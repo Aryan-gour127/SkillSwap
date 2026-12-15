@@ -1,24 +1,33 @@
-import React, { useState } from 'react';
-import { ShieldCheck, User, Bell, Mail, Lock, CheckCircle, RefreshCw } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { RefreshCw } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../../components/common/Button';
+import { readStorageJson, writeStorageJson } from '../../utils/storage';
 
 export const SettingsPage = () => {
   const { currentUser, setCurrentUser, showToast, resetDemoState } = useApp();
   const [name, setName] = useState(currentUser.name);
   const [bio, setBio] = useState(currentUser.bio);
   const [location, setLocation] = useState(currentUser.location);
-  const [emailNotifs, setEmailNotifs] = useState(true);
-  const [matchAlerts, setMatchAlerts] = useState(true);
+  const savedPrefs = readStorageJson('skillswap_prefs', { emailNotifs: true, matchAlerts: true });
+  const [emailNotifs, setEmailNotifs] = useState(savedPrefs.emailNotifs);
+  const [matchAlerts, setMatchAlerts] = useState(savedPrefs.matchAlerts);
+
+  useEffect(() => {
+    setName(currentUser.name || '');
+    setBio(currentUser.bio || '');
+    setLocation(currentUser.location || '');
+  }, [currentUser.id, currentUser.name, currentUser.bio, currentUser.location]);
 
   const handleSave = (e) => {
     e.preventDefault();
     setCurrentUser(prev => ({
       ...prev,
-      name,
-      bio,
-      location
+      name: name.trim() || prev.name,
+      bio: bio.trim(),
+      location: location.trim() || prev.location
     }));
+    writeStorageJson('skillswap_prefs', { emailNotifs, matchAlerts });
     showToast("Profile settings updated successfully!");
   };
 
