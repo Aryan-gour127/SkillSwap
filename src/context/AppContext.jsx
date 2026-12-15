@@ -11,6 +11,7 @@ import {
 } from '../data/seedData';
 import { getRankedMatches } from '../services/matchingService';
 import { computeWeightedReputation } from '../utils/formatters';
+import { readStorageJson, writeStorageJson } from '../utils/storage';
 import confetti from 'canvas-confetti';
 
 const INITIAL_CHAT_THREADS = {
@@ -28,41 +29,34 @@ const INITIAL_CHAT_THREADS = {
 const AppContext = createContext();
 
 export function AppProvider({ children }) {
-  // Load initial state with localStorage persistence
-  const [currentUser, setCurrentUser] = useState(() => {
-    const saved = localStorage.getItem('skillswap_user');
-    return saved ? JSON.parse(saved) : INITIAL_CURRENT_USER;
-  });
+  // Load initial state with safe localStorage persistence
+  const [currentUser, setCurrentUser] = useState(() =>
+    readStorageJson('skillswap_user', INITIAL_CURRENT_USER)
+  );
 
-  const [users, setUsers] = useState(() => {
-    const saved = localStorage.getItem('skillswap_users');
-    return saved ? JSON.parse(saved) : MOCK_USERS;
-  });
+  const [users, setUsers] = useState(() =>
+    readStorageJson('skillswap_users', MOCK_USERS)
+  );
 
-  const [exchanges, setExchanges] = useState(() => {
-    const saved = localStorage.getItem('skillswap_exchanges');
-    return saved ? JSON.parse(saved) : INITIAL_EXCHANGES;
-  });
+  const [exchanges, setExchanges] = useState(() =>
+    readStorageJson('skillswap_exchanges', INITIAL_EXCHANGES)
+  );
 
-  const [transactions, setTransactions] = useState(() => {
-    const saved = localStorage.getItem('skillswap_transactions');
-    return saved ? JSON.parse(saved) : INITIAL_TRANSACTIONS;
-  });
+  const [transactions, setTransactions] = useState(() =>
+    readStorageJson('skillswap_transactions', INITIAL_TRANSACTIONS)
+  );
 
-  const [communities, setCommunities] = useState(() => {
-    const saved = localStorage.getItem('skillswap_communities');
-    return saved ? JSON.parse(saved) : INITIAL_COMMUNITIES;
-  });
+  const [communities, setCommunities] = useState(() =>
+    readStorageJson('skillswap_communities', INITIAL_COMMUNITIES)
+  );
 
-  const [services, setServices] = useState(() => {
-    const saved = localStorage.getItem('skillswap_services');
-    return saved ? JSON.parse(saved) : INITIAL_SERVICES;
-  });
+  const [services, setServices] = useState(() =>
+    readStorageJson('skillswap_services', INITIAL_SERVICES)
+  );
 
-  const [notifications, setNotifications] = useState(() => {
-    const saved = localStorage.getItem('skillswap_notifications');
-    return saved ? JSON.parse(saved) : INITIAL_NOTIFICATIONS;
-  });
+  const [notifications, setNotifications] = useState(() =>
+    readStorageJson('skillswap_notifications', INITIAL_NOTIFICATIONS)
+  );
 
   // Global UI states
   const [isAIAssistantOpen, setIsAIAssistantOpen] = useState(false);
@@ -72,29 +66,29 @@ export function AppProvider({ children }) {
   // Chat threads state
   const [chatThreads, setChatThreads] = useState(INITIAL_CHAT_THREADS);
 
-  // Persist key state
+  // Persist key state safely
   useEffect(() => {
-    localStorage.setItem('skillswap_user', JSON.stringify(currentUser));
+    writeStorageJson('skillswap_user', currentUser);
   }, [currentUser]);
 
   useEffect(() => {
-    localStorage.setItem('skillswap_exchanges', JSON.stringify(exchanges));
+    writeStorageJson('skillswap_exchanges', exchanges);
   }, [exchanges]);
 
   useEffect(() => {
-    localStorage.setItem('skillswap_transactions', JSON.stringify(transactions));
+    writeStorageJson('skillswap_transactions', transactions);
   }, [transactions]);
 
   useEffect(() => {
-    localStorage.setItem('skillswap_communities', JSON.stringify(communities));
+    writeStorageJson('skillswap_communities', communities);
   }, [communities]);
 
   useEffect(() => {
-    localStorage.setItem('skillswap_services', JSON.stringify(services));
+    writeStorageJson('skillswap_services', services);
   }, [services]);
 
   useEffect(() => {
-    localStorage.setItem('skillswap_notifications', JSON.stringify(notifications));
+    writeStorageJson('skillswap_notifications', notifications);
   }, [notifications]);
 
   const toastTimeoutRef = useRef(null);
