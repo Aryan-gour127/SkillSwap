@@ -25,13 +25,13 @@ import { ExchangeDetailPage } from './pages/Exchanges/ExchangeDetailPage';
 import { MessagesPage } from './pages/Messages/MessagesPage';
 import { ProfilePage } from './pages/Profile/ProfilePage';
 import { CommunityListPage } from './pages/Community/CommunityListPage';
-import { CommunityDetailPage } from './pages/Community/CommunityDetailPage';
 import { ServicesListPage } from './pages/Services/ServicesListPage';
-import { ServiceDetailPage } from './pages/Services/ServiceDetailPage';
-import { CreateServicePage } from './pages/Services/CreateServicePage';
 import { SettingsPage } from './pages/Settings/SettingsPage';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 
+const CommunityDetailPage = lazy(() => import('./pages/Community/CommunityDetailPage').then(m => ({ default: m.CommunityDetailPage })));
+const ServiceDetailPage = lazy(() => import('./pages/Services/ServiceDetailPage').then(m => ({ default: m.ServiceDetailPage })));
+const CreateServicePage = lazy(() => import('./pages/Services/CreateServicePage').then(m => ({ default: m.CreateServicePage })));
 const CreditsPage = lazy(() => import('./pages/Credits/CreditsPage').then(m => ({ default: m.CreditsPage })));
 const PassportPage = lazy(() => import('./pages/SkillPassport/PassportPage').then(m => ({ default: m.PassportPage })));
 const CollegeAdminPage = lazy(() => import('./pages/College/CollegeAdminPage').then(m => ({ default: m.CollegeAdminPage })));
