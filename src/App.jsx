@@ -36,6 +36,7 @@ const CreditsPage = lazy(() => import('./pages/Credits/CreditsPage').then(m => (
 const PassportPage = lazy(() => import('./pages/SkillPassport/PassportPage').then(m => ({ default: m.PassportPage })));
 const CollegeAdminPage = lazy(() => import('./pages/College/CollegeAdminPage').then(m => ({ default: m.CollegeAdminPage })));
 const AdminDashboardPage = lazy(() => import('./pages/Admin/AdminDashboardPage').then(m => ({ default: m.AdminDashboardPage })));
+const NotFoundPage = lazy(() => import('./pages/NotFound/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
 
 function RouteLoadingFallback() {
   return (
@@ -107,7 +108,7 @@ export function App() {
             <Route path="/settings" element={<SettingsPage />} />
 
             {/* Fallback */}
-            <Route path="*" element={<DashboardPage />} />
+            <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
           </ErrorBoundary>
