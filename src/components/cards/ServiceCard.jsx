@@ -1,13 +1,17 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Star, Clock, Check, ShoppingBag, ArrowRight } from 'lucide-react';
+import { Star, Clock } from 'lucide-react';
 import { Button } from '../common/Button';
 import { Modal } from '../common/Modal';
 import { useApp } from '../../context/AppContext';
+import { formatCurrencyINR } from '../../utils/formatters';
 
 export const ServiceCard = ({ service }) => {
   const { showToast, triggerConfetti } = useApp();
   const [orderModalOpen, setOrderModalOpen] = useState(false);
+  const [orderBrief, setOrderBrief] = useState(
+    "Hi, I'd like to book this service for my upcoming semester project. Looking forward to connecting!"
+  );
 
   const handleOrder = () => {
     setOrderModalOpen(false);
@@ -24,7 +28,7 @@ export const ServiceCard = ({ service }) => {
             {service.category}
           </span>
           <div className="font-display font-black text-base text-coral-600">
-            ₹{service.price}
+            {formatCurrencyINR(service.price)}
           </div>
         </div>
 
@@ -83,7 +87,7 @@ export const ServiceCard = ({ service }) => {
               className="w-full"
               onClick={() => setOrderModalOpen(true)}
             >
-              Order Service (₹{service.price}) ⚡
+              Order Service ({formatCurrencyINR(service.price)}) ⚡
             </Button>
           </div>
         </div>
@@ -103,7 +107,7 @@ export const ServiceCard = ({ service }) => {
               <h4 className="font-display font-bold text-sm text-charcoal-900">{service.title}</h4>
               <div className="flex justify-between items-center font-mono text-xs text-charcoal-700">
                 <span>Delivery: {service.deliveryTime}</span>
-                <span className="font-black text-lg text-coral-600">₹{service.price}</span>
+                <span className="font-black text-lg text-coral-600">{formatCurrencyINR(service.price)}</span>
               </div>
             </div>
 
@@ -117,9 +121,10 @@ export const ServiceCard = ({ service }) => {
               </label>
               <textarea
                 rows={3}
+                value={orderBrief}
+                onChange={(e) => setOrderBrief(e.target.value)}
                 placeholder="Describe your requirements, link assets, or mention key deadlines..."
                 className="w-full p-2.5 bg-white border-2 border-charcoal-900 text-sm font-sans outline-none focus:bg-cream-50 resize-none"
-                defaultValue="Hi, I'd like to book this service for my upcoming semester project. Looking forward to connecting!"
               />
             </div>
 
@@ -128,7 +133,7 @@ export const ServiceCard = ({ service }) => {
                 Cancel
               </Button>
               <Button variant="primary" size="md" onClick={handleOrder}>
-                Authorize Payment (₹{service.price}) 🎉
+                Authorize Payment ({formatCurrencyINR(service.price)}) 🎉
               </Button>
             </div>
           </div>
