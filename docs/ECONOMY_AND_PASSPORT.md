@@ -16,9 +16,10 @@ SkillSwap supports three exchange modes selectable in [`NewExchangeModal`](../sr
 
 ## 2. Skill Credit Wallet (`/credits`)
 
-Implemented in [`src/pages/Credits/CreditsPage.jsx`](../src/pages/Credits/CreditsPage.jsx) and backed by `transactions` in `AppContext`:
+Implemented in [`src/pages/Credits/CreditsPage.jsx`](../src/pages/Credits/CreditsPage.jsx) and backed by `transactions` in `AppContext` and analytics helpers in [`src/utils/creditAnalytics.js`](../src/utils/creditAnalytics.js):
 
 - **Standard Rate**: `1 Teaching Hour = 10 Skill Credits (CR)`
+- **Credit Summary Stats (`computeCreditStats`)**: Computes `totalEarned`, `totalSpent`, and `netChange` dynamically from `transactions`.
 - **Earning Sources**:
   - `+10 CR`: Completing a 1-on-1 teaching session (`completeExchange`)
   - `+30 CR`: Hosting a Circle Study Jam / Workshop (documented in Earn Credits modal & seeded history)
@@ -27,7 +28,7 @@ Implemented in [`src/pages/Credits/CreditsPage.jsx`](../src/pages/Credits/Credit
   - `10 CR`: 1-hour 1-on-1 mentoring session
   - `15 CR`: Circle masterclass / portfolio feedback session
   - `25 CR`: Expert portfolio teardown
-- **Credit Velocity Chart**: Recharts `<AreaChart>` displaying historical credit balance progression (`Aug 01` through `Today` using `currentUser.credits`).
+- **Credit Velocity Chart (`buildCreditChartData`)**: Recharts `<AreaChart>` dynamically builds the chronological balance series from `transactions` and appends a `Today` point synced with `currentUser.credits`.
 - **Transaction Ledger**: Filterable by `all`, `earned`, and `spent`, showing amount, category, date, and `balanceAfter`.
 
 ---
