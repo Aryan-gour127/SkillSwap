@@ -34,10 +34,11 @@ Tracks cross-departmental exchange velocity (`Computer Science: 540`, `Mechanica
 
 ## 2. Platform Operations & Admin Dashboard (`/admin`)
 
-Implemented in [`src/pages/Admin/AdminDashboardPage.jsx`](../src/pages/Admin/AdminDashboardPage.jsx):
+Implemented in [`src/pages/Admin/AdminDashboardPage.jsx`](../src/pages/Admin/AdminDashboardPage.jsx) using `readStorageJson` / `writeStorageJson`:
 
-- **Pending Skill Passport Verifications**: Displays student skill verification submissions with proof links (e.g., Kabir Verma — *SolidWorks & CAD*, Ananya Iyer — *LangChain & RAG Agents*).
+- **Pending Skill Passport Verifications**: Displays student skill verification submissions with proof links (e.g., Kabir Verma — *SolidWorks & CAD*, Ananya Iyer — *LangChain & RAG Agents*) persisted under `skillswap_admin_requests`.
 - **Actions**:
-  - **Approve Badge**: Removes the request from the pending queue and triggers a toast confirming badge issuance.
-  - **Reject**: Dismisses the verification request.
+  - **Approve Badge**: Removes the request from the persisted pending queue and triggers a toast confirming badge issuance.
+  - **Reject**: Dismisses the verification request from the persisted queue.
+  - **Restore Sample Queue**: Shown in the empty state once all pending submissions are reviewed so demo reviewers can repopulate sample verification requests.
 - **Reset Demo DB**: Calls `resetDemoState()` from `AppContext` to wipe `localStorage` and restore all seed records.

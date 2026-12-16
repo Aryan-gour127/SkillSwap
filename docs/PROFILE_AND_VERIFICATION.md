@@ -13,7 +13,7 @@ Documents public/private student profiles ([`ProfilePage.jsx`](../src/pages/Prof
 - **Header & Stats Strip**: Avatar with verified icon (`verificationStatus === 'verified'`), `VERIFIED MENTOR` tag, college/department/year, location, reputation (`X / 5.0`), `completedExchanges`, `teachingHours`, `learningHours`, and `credits`.
 - **Profile Tabs**:
   1. `Skills & Proficiency`: Two-column split showing `skillsOffered` (with `ProgressBar` and peer endorsements) and `skillsWanted` (with `targetLevel` and `goal`).
-  2. `Peer Reviews & Testimonials`: Displays peer review cards with star ratings and verification status.
+  2. `Peer Reviews & Testimonials`: Dynamically merges completed `exchanges` reviews (`status === 'Completed'` with `review` text) ahead of deduplicated fallback testimonials, displaying star ratings and verification status.
   3. `Verified Projects`: Showcases verified project cards (*Godot 2D Physics Engine Sandbox*, *Campus SkillSwap Prototype*, *FastAPI Async Data Pipeline*).
 
 ---
