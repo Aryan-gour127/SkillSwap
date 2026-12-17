@@ -1,21 +1,29 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Coins, ArrowUpRight, ArrowDownLeft, Sparkles, TrendingUp, Filter, Plus, CreditCard, ShieldCheck } from 'lucide-react';
+import { Coins, ArrowUpRight, ArrowDownLeft, Sparkles, TrendingUp, Filter, Plus, CreditCard, ShieldCheck, Download } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../../components/common/Button';
 import { Modal } from '../../components/common/Modal';
 import { EmptyState } from '../../components/common/StateViews';
 import { Starburst, ComicBadge } from '../../components/common/GraphicAccents';
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
-import { computeCreditStats, buildCreditChartData } from '../../utils/creditAnalytics';
+import {
+  computeCreditStats,
+  buildCreditChartData,
+  computePendingEscrow,
+  formatCreditNetLabel
+} from '../../utils/creditAnalytics';
+import { buildTransactionsCSV, downloadTextFile } from '../../utils/exporters';
 
 export const CreditsPage = () => {
-  const { currentUser, transactions, showToast, triggerConfetti } = useApp();
+  const { currentUser, transactions, exchanges, showToast, triggerConfetti } = useApp();
   const [filterType, setFilterType] = useState('all'); // all | earned | spent
   const [earnModalOpen, setEarnModalOpen] = useState(false);
   const [spendModalOpen, setSpendModalOpen] = useState(false);
 
-  const { totalEarned, totalSpent } = computeCreditStats(transactions);
+  const { totalEarned, totalSpent, netChange } = computeCreditStats(transactions);
+  const pendingEscrow = computePendingEscrow(exchanges);
+  const netLabel = formatCreditNetLabel(netChange);
   const chartData = buildCreditChartData(transactions, currentUser.credits);
 
   const filteredTransactions = transactions.filter(t => {
@@ -23,6 +31,12 @@ export const CreditsPage = () => {
     if (filterType === 'spent') return t.type === 'spent';
     return true;
   });
+
+  const handleExportLedger = () => {
+    const csv = buildTransactionsCSV(filteredTransactions);
+    downloadTextFile('skillswap-credit-ledger.csv', csv, 'text/csv;charset=utf-8');
+    showToast(`Exported ${filteredTransactions.length} ledger entries to CSV!`);
+  };
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 select-none">
@@ -80,7 +94,7 @@ export const CreditsPage = () => {
           </div>
           <div className="p-3 bg-white border-2 border-charcoal-900 shadow-editorial-sm">
             <div className="text-charcoal-500 font-bold">PENDING ESCROW</div>
-            <div className="text-xl font-black text-charcoal-900">0 CR</div>
+            <div className="text-xl font-black text-charcoal-900">{pendingEscrow} CR</div>
           </div>
         </div>
       </div>
@@ -93,7 +107,7 @@ export const CreditsPage = () => {
             <p className="font-mono text-xs text-charcoal-500">Skill currency earned from peer teaching</p>
           </div>
           <span className="font-mono text-xs bg-emerald-100 text-emerald-900 border border-emerald-400 font-bold px-2 py-0.5">
-            +32% This Month
+            {netLabel}
           </span>
         </div>
 
@@ -125,23 +139,34 @@ export const CreditsPage = () => {
             <p className="font-mono text-xs text-charcoal-500">Cryptographically verifiable student ledger</p>
           </div>
 
-          {/* Filter Pills */}
-          <div className="flex items-center gap-1 font-mono text-xs" role="group" aria-label="Filter transactions">
-            {['all', 'earned', 'spent'].map(type => (
-              <button
-                key={type}
-                type="button"
-                aria-pressed={filterType === type}
-                onClick={() => setFilterType(type)}
-                className={`px-2.5 py-1 border font-bold capitalize ${
-                  filterType === type
-                    ? 'bg-charcoal-900 text-cream-50 border-charcoal-900'
-                    : 'bg-white text-charcoal-700 border-charcoal-300 hover:bg-cream-100'
-                }`}
-              >
-                {type}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Filter Pills */}
+            <div className="flex items-center gap-1 font-mono text-xs" role="group" aria-label="Filter transactions">
+              {['all', 'earned', 'spent'].map(type => (
+                <button
+                  key={type}
+                  type="button"
+                  aria-pressed={filterType === type}
+                  onClick={() => setFilterType(type)}
+                  className={`px-2.5 py-1 border font-bold capitalize ${
+                    filterType === type
+                      ? 'bg-charcoal-900 text-cream-50 border-charcoal-900'
+                      : 'bg-white text-charcoal-700 border-charcoal-300 hover:bg-cream-100'
+                  }`}
+                >
+                  {type}
+                </button>
+              ))}
+            </div>
+
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={handleExportLedger}
+              icon={Download}
+            >
+              Export CSV
+            </Button>
           </div>
         </div>
 
