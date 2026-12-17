@@ -75,6 +75,7 @@ export const CreateServicePage = () => {
                 <option>Design</option>
                 <option>Technology</option>
                 <option>Creative</option>
+                <option>Engineering</option>
                 <option>Business</option>
                 <option>Career</option>
               </select>

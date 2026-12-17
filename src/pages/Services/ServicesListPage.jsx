@@ -11,7 +11,7 @@ export const ServicesListPage = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const categories = ['All', 'Design', 'Technology', 'Creative', 'Business'];
+  const categories = ['All', 'Design', 'Technology', 'Creative', 'Engineering', 'Business', 'Career'];
 
   const filteredServices = services.filter(s => {
     if (selectedCategory !== 'All' && s.category !== selectedCategory) return false;
@@ -64,16 +64,28 @@ export const ServicesListPage = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search services (e.g. portfolio, video edit)..."
-            className="w-full pl-9 pr-3 py-2 bg-white border-2 border-charcoal-900 font-mono text-xs outline-none focus:bg-cream-50"
+            className="w-full pl-9 pr-8 py-2 bg-white border-2 border-charcoal-900 font-mono text-xs outline-none focus:bg-cream-50"
           />
           <Search className="w-4 h-4 text-charcoal-500 absolute left-3 top-2.5" />
+          {searchQuery && (
+            <button
+              type="button"
+              aria-label="Clear service search"
+              onClick={() => setSearchQuery('')}
+              className="absolute right-2.5 top-2 text-xs font-mono font-bold text-charcoal-500 hover:text-charcoal-900"
+            >
+              ✕
+            </button>
+          )}
         </div>
 
         {/* Category tabs */}
-        <div className="flex items-center gap-1.5 font-mono text-xs">
+        <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs" role="group" aria-label="Filter services by category">
           {categories.map(cat => (
             <button
               key={cat}
+              type="button"
+              aria-pressed={selectedCategory === cat}
               onClick={() => setSelectedCategory(cat)}
               className={`px-3 py-1.5 border-2 font-bold transition-all ${
                 selectedCategory === cat
