@@ -49,6 +49,7 @@ export const ExchangeCard = ({ exchange }) => {
 
               <Link
                 to={`/messages`}
+                aria-label={`Chat with ${exchange.partnerName}`}
                 className="p-2 border border-charcoal-900 bg-cream-100 hover:bg-cream-300 transition-colors shadow-editorial-sm"
                 title="Chat with partner"
               >

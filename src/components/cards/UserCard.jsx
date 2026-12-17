@@ -102,6 +102,7 @@ export const UserCard = ({ user }) => {
               variant="primary"
               size="sm"
               className="flex-1"
+              aria-label={`Propose exchange with ${user.name}`}
               onClick={() => setModalOpen(true)}
             >
               Exchange ⚡
