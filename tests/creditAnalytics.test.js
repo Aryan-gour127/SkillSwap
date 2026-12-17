@@ -1,7 +1,12 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { computeCreditStats, buildCreditChartData } from '../src/utils/creditAnalytics.js';
-import { INITIAL_TRANSACTIONS } from '../src/data/seedData.js';
+import {
+  computeCreditStats,
+  buildCreditChartData,
+  computePendingEscrow,
+  formatCreditNetLabel
+} from '../src/utils/creditAnalytics.js';
+import { INITIAL_TRANSACTIONS, INITIAL_EXCHANGES } from '../src/data/seedData.js';
 
 describe('creditAnalytics utilities', () => {
   it('computes totalEarned, totalSpent, and netChange accurately', () => {
@@ -22,5 +27,13 @@ describe('creditAnalytics utilities', () => {
 
   it('handles empty transactions cleanly', () => {
     assert.deepEqual(buildCreditChartData([], 100), [{ date: 'Today', balance: 100 }]);
+  });
+
+  it('computes pending escrow across active Skill Credits exchanges and formats net labels', () => {
+    assert.equal(computePendingEscrow(INITIAL_EXCHANGES), 10);
+    assert.equal(computePendingEscrow([]), 0);
+    assert.equal(formatCreditNetLabel(45), '+45 CR Net');
+    assert.equal(formatCreditNetLabel(-15), '-15 CR Net');
+    assert.equal(formatCreditNetLabel(0), '0 CR Net');
   });
 });
