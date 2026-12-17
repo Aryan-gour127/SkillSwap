@@ -6,26 +6,34 @@ import { Button } from '../../components/common/Button';
 import { CompleteExchangeModal } from '../../components/exchange/CompleteExchangeModal';
 import { Starburst, ComicBadge } from '../../components/common/GraphicAccents';
 import { downloadTextFile } from '../../utils/exporters';
+import { readStorageText, writeStorageText } from '../../utils/storage';
 
 const DEFAULT_SESSION_NOTES = `# Session Notes & Code Snippets\n\n1. Project Architecture overview.\n2. Key API endpoints configured in FastAPI.\n3. Shader nodes setup in Blender (Diffuse + Roughness map).\n4. Next Step: Export GLTF with embedded animations.`;
 
 export const ExchangeDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { exchanges, currentUser, showToast } = useApp();
+  const { exchanges, users, currentUser, showToast } = useApp();
   const [completeModalOpen, setCompleteModalOpen] = useState(false);
   const [inCall, setInCall] = useState(false);
 
   const exchange = exchanges.find(e => e.id === id) || exchanges[0];
+  const partnerUser = users.find(u => u.id === exchange.partnerId);
+  const partnerReputation = partnerUser?.reputation || 4.8;
   const notesStorageKey = `skillswap_notes_${exchange.id}`;
 
-  const [notes, setNotes] = useState(() => {
-    return localStorage.getItem(notesStorageKey) || DEFAULT_SESSION_NOTES;
-  });
+  const [notes, setNotes] = useState(() =>
+    readStorageText(notesStorageKey, DEFAULT_SESSION_NOTES)
+  );
 
   useEffect(() => {
-    localStorage.setItem(notesStorageKey, notes);
-  }, [notesStorageKey, notes]);
+    setNotes(readStorageText(notesStorageKey, DEFAULT_SESSION_NOTES));
+  }, [notesStorageKey]);
+
+  const handleNotesChange = (nextNotes) => {
+    setNotes(nextNotes);
+    writeStorageText(notesStorageKey, nextNotes);
+  };
 
   const handleExportMarkdown = () => {
     downloadTextFile(`skillswap-notes-${exchange.id}.md`, notes, 'text/markdown;charset=utf-8');
@@ -66,7 +74,7 @@ export const ExchangeDetailPage = () => {
             <div className="flex items-center gap-2">
               <h1 className="font-display font-black text-2xl text-charcoal-900">{exchange.partnerName}</h1>
               <span className="bg-sun-400 text-charcoal-900 text-xs font-mono font-bold px-2 py-0.5 border border-charcoal-900">
-                ★ 4.9 Rep
+                ★ {partnerReputation} Rep
               </span>
             </div>
             <p className="font-mono text-xs text-charcoal-600">{exchange.partnerCollege} · {exchange.mode}</p>
@@ -209,7 +217,7 @@ export const ExchangeDetailPage = () => {
             <textarea
               rows={12}
               value={notes}
-              onChange={(e) => setNotes(e.target.value)}
+              onChange={(e) => handleNotesChange(e.target.value)}
               className="w-full p-4 bg-cream-50 border-2 border-charcoal-900 font-mono text-xs text-charcoal-900 outline-none focus:bg-white leading-relaxed resize-y"
             />
 
