@@ -1,21 +1,28 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Sparkles, Send, X } from 'lucide-react';
+import { Sparkles, Send, X, RotateCcw } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../common/Button';
 import { AI_ADVISOR_PROMPTS, generateAIAdvisorReply } from '../../services/aiAdvisorService';
 
+function buildWelcomeMessage(user) {
+  const firstName = user?.name?.split(' ')[0] || 'there';
+  return {
+    id: `ai-welcome-${user?.id || 'default'}`,
+    sender: 'ai',
+    text: `Hey ${firstName}! I'm **SkillSwap AI**, your personal campus skill advisor. I analyze mutual compatibility, recommend learning roadmaps, and find ideal peer exchange partners. What would you like to explore today?`
+  };
+}
+
 export const AIAssistantModal = () => {
   const { isAIAssistantOpen, setIsAIAssistantOpen, currentUser, users } = useApp();
   const [input, setInput] = useState('');
-  const [messages, setMessages] = useState([
-    {
-      id: 'ai-welcome',
-      sender: 'ai',
-      text: `Hey ${currentUser.name.split(' ')[0]}! I'm **SkillSwap AI**, your personal campus skill advisor. I analyze mutual compatibility, recommend learning roadmaps, and find ideal peer exchange partners. What would you like to explore today?`
-    }
-  ]);
+  const [messages, setMessages] = useState(() => [buildWelcomeMessage(currentUser)]);
   const [loading, setLoading] = useState(false);
   const messagesEndRef = useRef(null);
+
+  useEffect(() => {
+    setMessages([buildWelcomeMessage(currentUser)]);
+  }, [currentUser.id, currentUser.name]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -47,6 +54,12 @@ export const AIAssistantModal = () => {
       </button>
     );
   }
+
+  const handleResetChat = () => {
+    setMessages([buildWelcomeMessage(currentUser)]);
+    setInput('');
+    setLoading(false);
+  };
 
   const handleSend = (textToSend = null) => {
     const query = textToSend || input;
@@ -97,14 +110,25 @@ export const AIAssistantModal = () => {
             <p className="font-mono text-[10px] text-cream-300">Semantic skill matching & roadmap planner</p>
           </div>
         </div>
-        <button
-          type="button"
-          aria-label="Close SkillSwap AI Advisor"
-          onClick={() => setIsAIAssistantOpen(false)}
-          className="p-1 hover:bg-charcoal-800 text-cream-200 hover:text-white border border-transparent hover:border-charcoal-700"
-        >
-          <X className="w-5 h-5" />
-        </button>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            aria-label="Reset AI conversation"
+            title="Reset conversation"
+            onClick={handleResetChat}
+            className="p-1.5 hover:bg-charcoal-800 text-cream-200 hover:text-white border border-transparent hover:border-charcoal-700"
+          >
+            <RotateCcw className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            aria-label="Close SkillSwap AI Advisor"
+            onClick={() => setIsAIAssistantOpen(false)}
+            className="p-1 hover:bg-charcoal-800 text-cream-200 hover:text-white border border-transparent hover:border-charcoal-700"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
       </div>
 
       {/* Messages Scroll Area */}
