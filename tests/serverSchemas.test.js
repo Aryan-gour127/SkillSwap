@@ -34,4 +34,11 @@ describe('server model schemas and env template', () => {
       assert.ok(envExample.includes(key), `Missing ${key} in .env.example`);
     }
   });
+
+  it('declares /api/health, /api/info, and JSON 404 fallback in server.js', () => {
+    const serverSource = fs.readFileSync(new URL('../server/server.js', import.meta.url), 'utf8');
+    assert.match(serverSource, /app\.get\(['"]\/api\/health['"]/);
+    assert.match(serverSource, /app\.get\(['"]\/api\/info['"]/);
+    assert.match(serverSource, /res\.status\(404\)\.json/);
+  });
 });

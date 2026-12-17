@@ -23,6 +23,23 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Service Metadata API
+app.get('/api/info', (req, res) => {
+  res.json({
+    name: 'SkillSwap API',
+    version: '1.10.0',
+    features: ['exchanges', 'credits', 'matching', 'passport']
+  });
+});
+
+// Structured 404 Handler
+app.use((req, res) => {
+  res.status(404).json({
+    error: 'Not Found',
+    path: req.originalUrl
+  });
+});
+
 // Start Server
 if (process.env.NODE_ENV !== 'test') {
   app.listen(PORT, () => {
