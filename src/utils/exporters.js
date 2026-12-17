@@ -32,6 +32,28 @@ export function buildCampusReportCSV(rows = [], college = 'Campus', semester = '
 }
 
 /**
+ * Builds a CSV export of Skill Credit wallet transactions.
+ */
+export function buildTransactionsCSV(transactions = []) {
+  const header = ['ID', 'Title', 'Type', 'Amount (CR)', 'Category', 'Date', 'Balance After (CR)'];
+  const lines = [header.map(escapeCsvCell).join(',')];
+
+  for (const tx of transactions) {
+    lines.push([
+      tx?.id ?? '',
+      tx?.title ?? '',
+      tx?.type ?? '',
+      tx?.type === 'spent' ? `-${Number(tx?.amount) || 0}` : `+${Number(tx?.amount) || 0}`,
+      tx?.category ?? '',
+      tx?.date ?? '',
+      tx?.balanceAfter ?? 0
+    ].map(escapeCsvCell).join(','));
+  }
+
+  return lines.join('\n');
+}
+
+/**
  * Triggers a client-side file download for text, Markdown, or CSV content.
  */
 export function downloadTextFile(filename, content, mimeType = 'text/plain;charset=utf-8') {
