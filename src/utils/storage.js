@@ -34,3 +34,29 @@ export function writeStorageJson(key, value, storage = getDefaultStorage()) {
     return false;
   }
 }
+
+/**
+ * Reads a plain string from storage safely, returning fallback when missing or unavailable.
+ */
+export function readStorageText(key, fallback = '', storage = getDefaultStorage()) {
+  if (!storage || typeof storage.getItem !== 'function') return fallback;
+  try {
+    const raw = storage.getItem(key);
+    return raw === null || raw === undefined ? fallback : String(raw);
+  } catch {
+    return fallback;
+  }
+}
+
+/**
+ * Writes a plain string to storage safely without throwing on quota errors.
+ */
+export function writeStorageText(key, value, storage = getDefaultStorage()) {
+  if (!storage || typeof storage.setItem !== 'function') return false;
+  try {
+    storage.setItem(key, String(value ?? ''));
+    return true;
+  } catch {
+    return false;
+  }
+}
