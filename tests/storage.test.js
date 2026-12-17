@@ -1,6 +1,11 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { readStorageJson, writeStorageJson } from '../src/utils/storage.js';
+import {
+  readStorageJson,
+  writeStorageJson,
+  readStorageText,
+  writeStorageText
+} from '../src/utils/storage.js';
 
 function createMockStorage(initial = {}, throwOnSet = false) {
   const map = new Map(Object.entries(initial));
@@ -34,5 +39,18 @@ describe('storage utilities', () => {
     const failing = createMockStorage({}, true);
     assert.equal(writeStorageJson('user', { id: 'u1' }, failing), false);
     assert.equal(writeStorageJson('user', { id: 'u1' }, null), false);
+  });
+
+  it('reads and writes plain string values safely', () => {
+    const mock = createMockStorage();
+    assert.equal(readStorageText('notes', 'default-notes', mock), 'default-notes');
+    assert.equal(readStorageText('notes', 'fallback', null), 'fallback');
+
+    assert.equal(writeStorageText('notes', '# Session 1 notes', mock), true);
+    assert.equal(readStorageText('notes', '', mock), '# Session 1 notes');
+
+    const failing = createMockStorage({}, true);
+    assert.equal(writeStorageText('notes', 'ignored', failing), false);
+    assert.equal(writeStorageText('notes', 'ignored', null), false);
   });
 });
