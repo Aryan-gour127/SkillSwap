@@ -68,7 +68,11 @@ export const ExchangeListPage = () => {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center gap-2 border-b-2 border-charcoal-900 pb-3 overflow-x-auto no-scrollbar font-mono text-xs">
+      <div
+        role="tablist"
+        aria-label="Filter exchanges by status"
+        className="flex items-center gap-2 border-b-2 border-charcoal-900 pb-3 overflow-x-auto no-scrollbar font-mono text-xs"
+      >
         {[
           { id: 'all', label: 'All Exchanges' },
           { id: 'active', label: 'In Progress' },
@@ -78,6 +82,9 @@ export const ExchangeListPage = () => {
         ].map(tab => (
           <button
             key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={`px-3 py-1.5 border-2 font-bold transition-all whitespace-nowrap flex items-center gap-1.5 ${
               activeTab === tab.id
@@ -100,9 +107,9 @@ export const ExchangeListPage = () => {
         <EmptyState
           icon={Repeat}
           title="No exchanges found in this tab."
-          description="Discover peers and propose your next mutual skill swap!"
-          actionLabel="Browse AI Matches →"
-          onAction={() => navigate('/matches')}
+          description={activeTab !== 'all' ? 'Switch back to All Exchanges or browse AI matches to start a new swap.' : 'Discover peers and propose your next mutual skill swap!'}
+          actionLabel={activeTab !== 'all' ? 'Show All Exchanges' : 'Browse AI Matches →'}
+          onAction={activeTab !== 'all' ? () => setActiveTab('all') : () => navigate('/matches')}
         />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
