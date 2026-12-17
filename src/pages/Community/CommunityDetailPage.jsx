@@ -1,48 +1,65 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Users, MessageSquare, Plus, ThumbsUp, Sparkles, Calendar, Share2, Send, Check } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../../components/common/Button';
 import { Starburst, ComicBadge } from '../../components/common/GraphicAccents';
+import { readStorageJson, writeStorageJson } from '../../utils/storage';
+
+const DEFAULT_CIRCLE_POSTS = [
+  {
+    id: 'p-1',
+    author: 'Aarav Sharma',
+    authorCollege: 'DTU',
+    avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&auto=format&fit=crop&q=80',
+    type: 'Project',
+    title: 'Built a 3D procedural terrain generator in Three.js & GLSL shaders',
+    content: 'Hey everyone! Just open-sourced my custom Perlin noise shader vertex displacement repo. Would love feedback on frame performance for mobile viewports.',
+    likes: 18,
+    liked: false,
+    commentsCount: 6,
+    time: '3 hours ago'
+  },
+  {
+    id: 'p-2',
+    author: 'Riya Sen',
+    authorCollege: 'NID',
+    avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop&q=80',
+    type: 'Resource',
+    title: 'Free Figma Design Token export script for Tailwind v3/v4',
+    content: 'Sharing a quick node script that parses Figma variable JSON directly into CSS custom properties and Tailwind config extend blocks.',
+    likes: 24,
+    liked: false,
+    commentsCount: 9,
+    time: 'Yesterday'
+  }
+];
+
+const DEFAULT_STUDY_JAMS = [
+  { id: 'sj-1', title: 'Live Shaders & WebGL Masterclass', time: 'Saturday, 7:00 PM', host: 'Aarav Sharma', attendees: 32, rsvp: false },
+  { id: 'sj-2', title: 'Interactive Framer Motion Layout Clinic', time: 'Sunday, 4:00 PM', host: 'Aryan Gour', attendees: 28, rsvp: true }
+];
 
 export const CommunityDetailPage = () => {
   const { id } = useParams();
   const { communities, currentUser, showToast } = useApp();
   const community = communities.find(c => c.id === id) || communities[0];
+  const postsStorageKey = `skillswap_circle_posts_${community.id}`;
+  const jamsStorageKey = `skillswap_circle_jams_${community.id}`;
 
   const [postType, setPostType] = useState('Question'); // Question | Project | Resource | Event
   const [postContent, setPostContent] = useState('');
-  const [posts, setPosts] = useState([
-    {
-      id: 'p-1',
-      author: 'Aarav Sharma',
-      authorCollege: 'DTU',
-      avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&auto=format&fit=crop&q=80',
-      type: 'Project',
-      title: 'Built a 3D procedural terrain generator in Three.js & GLSL shaders',
-      content: 'Hey everyone! Just open-sourced my custom Perlin noise shader vertex displacement repo. Would love feedback on frame performance for mobile viewports.',
-      likes: 18,
-      commentsCount: 6,
-      time: '3 hours ago'
-    },
-    {
-      id: 'p-2',
-      author: 'Riya Sen',
-      authorCollege: 'NID',
-      avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop&q=80',
-      type: 'Resource',
-      title: 'Free Figma Design Token export script for Tailwind v3/v4',
-      content: 'Sharing a quick node script that parses Figma variable JSON directly into CSS custom properties and Tailwind config extend blocks.',
-      likes: 24,
-      commentsCount: 9,
-      time: 'Yesterday'
-    }
-  ]);
+  const [posts, setPosts] = useState(() =>
+    readStorageJson(postsStorageKey, DEFAULT_CIRCLE_POSTS)
+  );
+  const [studyJams, setStudyJams] = useState(() =>
+    readStorageJson(jamsStorageKey, DEFAULT_STUDY_JAMS)
+  );
 
-  const [studyJams, setStudyJams] = useState([
-    { id: 'sj-1', title: 'Live Shaders & WebGL Masterclass', time: 'Saturday, 7:00 PM', host: 'Aarav Sharma', attendees: 32, rsvp: false },
-    { id: 'sj-2', title: 'Interactive Framer Motion Layout Clinic', time: 'Sunday, 4:00 PM', host: 'Aryan Gour', attendees: 28, rsvp: true }
-  ]);
+  useEffect(() => {
+    setPosts(readStorageJson(postsStorageKey, DEFAULT_CIRCLE_POSTS));
+    setStudyJams(readStorageJson(jamsStorageKey, DEFAULT_STUDY_JAMS));
+  }, [postsStorageKey, jamsStorageKey]);
 
   const handleCreatePost = (e) => {
     e.preventDefault();
@@ -57,24 +74,47 @@ export const CommunityDetailPage = () => {
       title: `${postType}: Update by ${currentUser.name}`,
       content: postContent,
       likes: 1,
+      liked: true,
       commentsCount: 0,
       time: 'Just now'
     };
 
-    setPosts([newP, ...posts]);
+    const nextPosts = [newP, ...posts];
+    setPosts(nextPosts);
+    writeStorageJson(postsStorageKey, nextPosts);
     setPostContent('');
     showToast(`Discussion posted to ${community.name}!`);
   };
 
+  const handleToggleLike = (postId) => {
+    setPosts(prev => {
+      const next = prev.map(p => {
+        if (p.id !== postId) return p;
+        const willLike = !p.liked;
+        return {
+          ...p,
+          liked: willLike,
+          likes: Math.max(0, p.likes + (willLike ? 1 : -1))
+        };
+      });
+      writeStorageJson(postsStorageKey, next);
+      return next;
+    });
+  };
+
   const handleRSVP = (jamId) => {
-    setStudyJams(prev => prev.map(j => {
-      if (j.id === jamId) {
-        const next = !j.rsvp;
-        showToast(next ? `RSVP confirmed for "${j.title}"! Added to calendar.` : "RSVP cancelled.", next ? 'success' : 'info');
-        return { ...j, rsvp: next, attendees: j.attendees + (next ? 1 : -1) };
-      }
-      return j;
-    }));
+    setStudyJams(prev => {
+      const nextJams = prev.map(j => {
+        if (j.id === jamId) {
+          const next = !j.rsvp;
+          showToast(next ? `RSVP confirmed for "${j.title}"! Added to calendar.` : "RSVP cancelled.", next ? 'success' : 'info');
+          return { ...j, rsvp: next, attendees: j.attendees + (next ? 1 : -1) };
+        }
+        return j;
+      });
+      writeStorageJson(jamsStorageKey, nextJams);
+      return nextJams;
+    });
   };
 
   return (
@@ -128,11 +168,12 @@ export const CommunityDetailPage = () => {
               <h3 className="font-display font-black text-base text-charcoal-900">
                 Start a Discussion or Share a Project
               </h3>
-              <div className="flex gap-1">
+              <div className="flex gap-1" role="group" aria-label="Post type">
                 {['Question', 'Project', 'Resource', 'Event'].map(type => (
                   <button
                     key={type}
                     type="button"
+                    aria-pressed={postType === type}
                     onClick={() => setPostType(type)}
                     className={`font-mono text-[10px] font-bold px-2 py-0.5 border ${
                       postType === type
@@ -191,11 +232,12 @@ export const CommunityDetailPage = () => {
 
                 <div className="flex items-center gap-4 pt-3 border-t border-cream-300 font-mono text-xs text-charcoal-600">
                   <button
-                    onClick={() => {
-                      setPosts(posts.map(p => p.id === post.id ? { ...p, likes: p.likes + 1 } : p));
-                      showToast("Liked post!");
-                    }}
-                    className="flex items-center gap-1.5 hover:text-coral-600 font-bold"
+                    type="button"
+                    aria-pressed={Boolean(post.liked)}
+                    onClick={() => handleToggleLike(post.id)}
+                    className={`flex items-center gap-1.5 font-bold transition-colors ${
+                      post.liked ? 'text-coral-600' : 'hover:text-coral-600'
+                    }`}
                   >
                     <ThumbsUp className="w-3.5 h-3.5" /> {post.likes} Likes
                   </button>
