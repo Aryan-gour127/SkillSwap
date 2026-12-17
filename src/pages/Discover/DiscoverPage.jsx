@@ -59,6 +59,14 @@ export const DiscoverPage = () => {
     });
   }, [users, currentUser, searchQuery, selectedCategory, minRating, collegeFilter]);
 
+  const handleResetFilters = () => {
+    setSearchQuery('');
+    setSelectedCategory('All Categories');
+    setMinRating(0);
+    setCollegeFilter('all');
+    if (skillParam) setSearchParams({});
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 select-none">
       {/* Header Banner */}
@@ -137,10 +145,12 @@ export const DiscoverPage = () => {
       </div>
 
       {/* Category Pills Scroller */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
+      <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar" role="group" aria-label="Filter peers by skill category">
         {ALL_SKILL_CATEGORIES.map((cat) => (
           <button
             key={cat}
+            type="button"
+            aria-pressed={selectedCategory === cat}
             onClick={() => setSelectedCategory(cat)}
             className={`px-3 py-1.5 font-mono text-xs font-bold whitespace-nowrap border-2 transition-all flex-shrink-0 ${
               selectedCategory === cat
@@ -161,13 +171,7 @@ export const DiscoverPage = () => {
         {(searchQuery || selectedCategory !== 'All Categories' || minRating > 0 || collegeFilter !== 'all') && (
           <button
             type="button"
-            onClick={() => {
-              setSearchQuery('');
-              setSelectedCategory('All Categories');
-              setMinRating(0);
-              setCollegeFilter('all');
-              if (skillParam) setSearchParams({});
-            }}
+            onClick={handleResetFilters}
             className="text-coral-600 hover:underline font-bold"
           >
             Reset Filters
@@ -181,13 +185,7 @@ export const DiscoverPage = () => {
           title="No peers found matching your filter criteria."
           description="Try broadening your search query or switching categories."
           actionLabel="Reset Filters"
-          onAction={() => {
-            setSearchQuery('');
-            setSelectedCategory('All Categories');
-            setMinRating(0);
-            setCollegeFilter('all');
-            if (skillParam) setSearchParams({});
-          }}
+          onAction={handleResetFilters}
         />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
