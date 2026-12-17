@@ -5,12 +5,16 @@ import { useApp } from '../../context/AppContext';
 import { Button } from '../../components/common/Button';
 
 export const MessagesPage = () => {
-  const { users, currentUser, chatThreads, sendMessage } = useApp();
+  const { users, currentUser, exchanges, chatThreads, sendMessage, showToast } = useApp();
   const [selectedPartnerId, setSelectedPartnerId] = useState('user-2');
   const [inputText, setInputText] = useState('');
   const messagesEndRef = useRef(null);
 
   const partner = users.find(u => u.id === selectedPartnerId) || users[1];
+  const partnerExchange = exchanges.find(e => e.partnerId === partner.id);
+  const bannerTeachSkill = partnerExchange?.skillOffered || currentUser.skillsOffered[0]?.name || 'Your Core Skill';
+  const bannerLearnSkill = partnerExchange?.skillWanted || partner.skillsOffered[0]?.name || 'Peer Skill';
+  const bannerTypeLabel = partnerExchange?.type === 'Skill Credits' ? 'CREDITS' : partnerExchange?.type === 'Paid' ? 'PAID GIG' : 'SKILL ↔ SKILL';
   const currentMessages = chatThreads[selectedPartnerId] || [
     { id: 'm-default', senderId: selectedPartnerId, text: `Hey ${currentUser.name.split(' ')[0]}! Ready to exchange skills whenever you are.`, timestamp: 'Today' }
   ];
@@ -40,16 +44,19 @@ export const MessagesPage = () => {
           </div>
 
           {/* Peer Thread List */}
-          <div className="flex-1 overflow-y-auto divide-y divide-cream-300">
+          <div className="flex-1 overflow-y-auto divide-y divide-cream-300" role="listbox" aria-label="Conversation threads">
             {users.filter(u => u.id !== currentUser.id).slice(0, 6).map((u) => {
               const isSelected = u.id === selectedPartnerId;
               const lastMsg = (chatThreads[u.id] && chatThreads[u.id][chatThreads[u.id].length - 1])?.text || "Let's connect for a skill exchange!";
 
               return (
-                <div
+                <button
                   key={u.id}
+                  type="button"
+                  role="option"
+                  aria-selected={isSelected}
                   onClick={() => setSelectedPartnerId(u.id)}
-                  className={`p-3.5 flex items-center gap-3 cursor-pointer transition-colors ${
+                  className={`w-full text-left p-3.5 flex items-center gap-3 cursor-pointer transition-colors ${
                     isSelected ? 'bg-white border-l-4 border-coral-500 font-bold' : 'hover:bg-cream-100'
                   }`}
                 >
@@ -65,7 +72,7 @@ export const MessagesPage = () => {
                     <p className="font-mono text-[10px] text-charcoal-500 truncate">{u.college}</p>
                     <p className="font-sans text-xs text-charcoal-600 truncate mt-0.5">{lastMsg}</p>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -86,9 +93,9 @@ export const MessagesPage = () => {
             </div>
 
             <div className="flex items-center gap-2">
-              <Link to="/exchanges">
+              <Link to={partnerExchange ? `/exchange/${partnerExchange.id}` : '/exchanges'}>
                 <Button variant="secondary" size="sm" icon={Calendar}>
-                  View Exchange
+                  {partnerExchange ? 'Session Room' : 'View Exchanges'}
                 </Button>
               </Link>
             </div>
@@ -101,14 +108,14 @@ export const MessagesPage = () => {
               <div className="flex justify-between items-center font-mono text-xs font-bold text-charcoal-900">
                 <span className="flex items-center gap-1.5">
                   <Repeat className="w-4 h-4 text-coral-600" />
-                  Active Swap Proposed
+                  {partnerExchange ? `Exchange Status: ${partnerExchange.status}` : 'Suggested Peer Swap'}
                 </span>
                 <span className="bg-coral-500 text-white px-2 py-0.2 border border-charcoal-900 text-[10px]">
-                  SKILL ↔ SKILL
+                  {bannerTypeLabel}
                 </span>
               </div>
               <p className="font-sans text-xs text-charcoal-700">
-                You teach <strong>Python & FastAPI</strong> ↔ {partner.name} teaches <strong>Blender 3D Modeling</strong>.
+                You teach <strong>{bannerTeachSkill}</strong> ↔ {partner.name} teaches <strong>{bannerLearnSkill}</strong>.
               </p>
             </div>
 
@@ -141,6 +148,7 @@ export const MessagesPage = () => {
             <button
               type="button"
               aria-label="Attach code snippet or file"
+              onClick={() => showToast('Tip: Paste code blocks or Git links directly into chat or the Session Room scratchpad.', 'info')}
               className="p-2 border border-charcoal-900 bg-cream-100 hover:bg-cream-200 transition-colors"
               title="Attach Code Snippet / File"
             >
