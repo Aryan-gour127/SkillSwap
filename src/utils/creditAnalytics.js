@@ -49,3 +49,27 @@ export function buildCreditChartData(transactions = [], currentBalance = 0) {
 
   return chronological;
 }
+
+/**
+ * Computes total credits currently held in pending Skill Credit exchanges.
+ */
+export function computePendingEscrow(exchanges = []) {
+  if (!Array.isArray(exchanges)) return 0;
+  return exchanges.reduce((sum, ex) => {
+    if (!ex || ex.status === 'Completed' || ex.status === 'Cancelled') return sum;
+    if (ex.type === 'Skill Credits') {
+      return sum + (Number(ex.credits) || 10);
+    }
+    return sum;
+  }, 0);
+}
+
+/**
+ * Formats signed net credit delta label for chart header badges.
+ */
+export function formatCreditNetLabel(netChange = 0) {
+  const safe = Number(netChange) || 0;
+  if (safe > 0) return `+${safe} CR Net`;
+  if (safe < 0) return `${safe} CR Net`;
+  return '0 CR Net';
+}
