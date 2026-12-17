@@ -17,7 +17,10 @@ export const MobileNav = () => {
   ];
 
   return (
-    <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-cream-50 border-t-2 border-charcoal-900 shadow-editorial-lg select-none">
+    <nav
+      aria-label="Mobile navigation"
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-cream-50 border-t-2 border-charcoal-900 shadow-editorial-lg select-none"
+    >
       <div className="grid grid-cols-6 h-16 items-center px-1">
         {items.map((item) => {
           const Icon = item.icon;
@@ -55,6 +58,6 @@ export const MobileNav = () => {
           );
         })}
       </div>
-    </div>
+    </nav>
   );
 };

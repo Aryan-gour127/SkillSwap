@@ -87,7 +87,7 @@ export const Navbar = () => {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1 xl:gap-2">
           {navLinks.map((link) => (
             <NavLink
               key={link.name}
@@ -186,14 +186,15 @@ export const Navbar = () => {
                     </div>
                   ) : (
                     notifications.map((n) => (
-                      <div
+                      <button
                         key={n.id}
+                        type="button"
                         onClick={() => {
                           markNotificationAsRead(n.id);
                           setNotifOpen(false);
                           if (n.link) navigate(n.link);
                         }}
-                        className={`p-3 text-left transition-colors cursor-pointer hover:bg-cream-100 ${
+                        className={`w-full p-3 text-left transition-colors cursor-pointer hover:bg-cream-100 block ${
                           !n.read ? 'bg-coral-50/60 font-semibold' : 'bg-white'
                         }`}
                       >
@@ -202,7 +203,7 @@ export const Navbar = () => {
                           <span className="text-[10px] font-mono text-charcoal-500 whitespace-nowrap">{n.time}</span>
                         </div>
                         <p className="text-xs text-charcoal-700 mt-1 font-sans">{n.message}</p>
-                      </div>
+                      </button>
                     ))
                   )}
                 </div>
